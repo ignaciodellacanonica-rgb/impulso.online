@@ -7,9 +7,9 @@
 
 :root {
   /* ---- Colores de marca ---- */
-  --negro: #0B0F1A;      /* fondo principal */
-  --negro-2: #121826;    /* cards y bloques elevados */
-  --negro-3: #1A2233;    /* bordes / hover sobre cards */
+  --negro: #000000;      /* fondo principal */
+  --negro-2: #0E0E10;    /* cards y bloques elevados */
+  --negro-3: #1A1A1D;    /* bordes / hover sobre cards */
   --blanco: #F5F5F7;     /* texto principal */
   --gris: #8A8F9C;       /* textos secundarios */
   --gris-2: #5B6170;     /* textos terciarios, líneas */
@@ -31,11 +31,11 @@
   --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
   --fs-base: 1rem;
-  --fs-md: clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem);
-  --fs-lg: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
-  --fs-xl: clamp(1.75rem, 1.2rem + 2.4vw, 3.25rem);
-  --fs-2xl: clamp(2.25rem, 1.4rem + 4vw, 4.75rem);
-  --fs-3xl: clamp(2.6rem, 1.4rem + 5.6vw, 6.5rem);
+  --fs-md: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --fs-lg: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
+  --fs-xl: clamp(1.6rem, 1.15rem + 1.9vw, 2.6rem);
+  --fs-2xl: clamp(1.9rem, 1.3rem + 2.4vw, 3.1rem);
+  --fs-3xl: clamp(2.2rem, 1.3rem + 3.4vw, 4.2rem);
 
   /* ---- Espaciados ---- */
   --sp-1: 0.25rem;
@@ -47,9 +47,9 @@
   --sp-7: 3rem;
   --sp-8: 4rem;
   --sp-9: 6rem;
-  --seccion: clamp(4.5rem, 3rem + 7vw, 9rem); /* padding vertical de cada sección */
+  --seccion: clamp(3rem, 2rem + 3vw, 5rem);    /* padding vertical de cada sección */
   --gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem); /* margen lateral */
-  --max: 1240px;                                /* ancho máximo del contenido */
+  --max: 1160px;                                /* ancho máximo del contenido */
 
   /* ---- Radios ---- */
   --r-sm: 8px;

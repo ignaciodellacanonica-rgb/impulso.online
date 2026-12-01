@@ -1,79 +1,73 @@
 /* ==========================================================================
    js/modules/hero.js
-   Hero:
-   - Palabra animada que rota: "venda más" → "tenga más clientes" → ...
-   - Monograma IO con tilt 3D que sigue al mouse (desktop) o que se mueve
-     solo, suave (celular).
+   HERO (primera pantalla)
+
+   - Palabra que va cambiando: "venda más" → "tenga más clientes" → ...
+   - Monograma IO que se inclina en 3D siguiendo al mouse (en compu)
+     o que se mueve solo, suave (en celular).
    - Animación de entrada cuando termina el preloader.
    ========================================================================== */
-import { $, $$, motionOn, hasFinePointer } from "./utils.js";
 
-let introTl = null;
+let animacionEntradaHero = null; // se prepara antes y se reproduce al terminar el preloader
 
-/** Prepara estados iniciales (se llama ANTES de que termine el preloader) */
-export function prepareHero() {
-  if (!motionOn()) return;
-  const { gsap } = window;
+function iniciarHero() {
+  if (!hayAnimaciones()) return;
+  prepararEntrada();
+  iniciarPalabraQueCambia();
+  iniciarInclinacion3D();
+}
 
-  // Intro: todo arranca oculto y entra con introHero()
-  introTl = gsap.timeline({ paused: true, defaults: { ease: "power4.out" } });
-  introTl
+// Deja todo escondido y arma la animación, pausada hasta que la llamemos.
+function prepararEntrada() {
+  animacionEntradaHero = gsap.timeline({ paused: true, defaults: { ease: "power4.out" } });
+  animacionEntradaHero
     .from(".mono", { scale: 0.6, opacity: 0, rotateY: -50, duration: 1.4, ease: "expo.out" }, 0)
-    .from(".hero__title .split-inner", { yPercent: 110, rotate: 4, duration: 1, stagger: 0.05 }, 0.1)
+    .from(".hero__title .split-inner", { yPercent: 110, duration: 1, stagger: 0.05 }, 0.1)
     .from(".rotator", { opacity: 0, y: 20, duration: 0.8 }, 0.45)
     .from(".hero__right > *", { opacity: 0, y: 30, duration: 0.9, stagger: 0.1 }, 0.35)
-    .from(".scroll-ind, .marquee", { opacity: 0, y: 20, duration: 0.8, stagger: 0.1 }, 0.6);
+    .from(".scroll-ind, .marquee", { opacity: 0, y: 20, duration: 0.8 }, 0.6);
 }
 
-/** Dispara la intro (después del preloader) */
-export function introHero() {
-  introTl?.play();
+// La llama main.js cuando el preloader termina.
+function mostrarHero() {
+  if (animacionEntradaHero) animacionEntradaHero.play();
 }
 
-/** Rotador de palabras + tilt del monograma */
-export function initHero() {
-  initRotator();
-  initTilt();
-}
+// ---- Palabra que cambia cada 2,6 segundos ----
+function iniciarPalabraQueCambia() {
+  const palabras = document.querySelectorAll(".rotator__item");
+  let actual = 0;
 
-/* ---- Palabra que rota ---- */
-function initRotator() {
-  const items = $$(".rotator__item");
-  if (items.length < 2 || !motionOn()) return;
-  const { gsap } = window;
+  // Todas menos la primera arrancan escondidas abajo.
+  gsap.set(Array.from(palabras).slice(1), { yPercent: 100, opacity: 0 });
 
-  let i = 0;
-  gsap.set(items.slice(1), { yPercent: 100, opacity: 0 });
+  setInterval(function () {
+    const saliente = palabras[actual];
+    actual = (actual + 1) % palabras.length; // 0, 1, 2, 0, 1, 2...
+    const entrante = palabras[actual];
 
-  setInterval(() => {
-    const current = items[i];
-    i = (i + 1) % items.length;
-    const next = items[i];
-    gsap.to(current, { yPercent: -100, opacity: 0, duration: 0.6, ease: "power3.in" });
-    gsap.fromTo(next, { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.7, ease: "power3.out", delay: 0.35 });
-    items.forEach((el) => el.classList.toggle("is-active", el === next));
+    gsap.to(saliente, { yPercent: -100, opacity: 0, duration: 0.6, ease: "power3.in" });   // sube y se va
+    gsap.fromTo(entrante,
+      { yPercent: 100, opacity: 0 },
+      { yPercent: 0, opacity: 1, duration: 0.7, ease: "power3.out", delay: 0.35 });        // entra desde abajo
   }, 2600);
 }
 
-/* ---- Tilt 3D del monograma ---- */
-function initTilt() {
-  const mono = $(".mono");
-  if (!mono || !motionOn()) return;
-  const { gsap } = window;
-  gsap.set(mono, { transformPerspective: 900, transformOrigin: "50% 50%" });
+// ---- Inclinación 3D del monograma IO ----
+function iniciarInclinacion3D() {
+  const mono = document.querySelector(".mono");
+  gsap.set(mono, { transformPerspective: 900 });
 
-  if (hasFinePointer()) {
-    // Desktop: sigue al mouse por toda la ventana
-    const rotX = gsap.quickTo(mono, "rotationX", { duration: 0.8, ease: "power3.out" });
-    const rotY = gsap.quickTo(mono, "rotationY", { duration: 0.8, ease: "power3.out" });
-    window.addEventListener("mousemove", (e) => {
-      const x = e.clientX / innerWidth - 0.5;  // -0.5 … 0.5
-      const y = e.clientY / innerHeight - 0.5;
-      rotY(x * 34);
-      rotX(-y * 26);
-    }, { passive: true });
+  if (hayMouse()) {
+    // Compu: se inclina según dónde está el mouse en la ventana.
+    window.addEventListener("mousemove", function (evento) {
+      // x e y van de -0.5 (izquierda/arriba) a 0.5 (derecha/abajo).
+      const x = evento.clientX / window.innerWidth - 0.5;
+      const y = evento.clientY / window.innerHeight - 0.5;
+      gsap.to(mono, { rotationY: x * 34, rotationX: -y * 26, duration: 0.8, ease: "power3.out" });
+    });
   } else {
-    // Celular: movimiento automático suave
+    // Celular: se mueve solo, de un lado al otro (yoyo = ida y vuelta, repeat: -1 = infinito).
     gsap.to(mono, { rotationY: 14, duration: 3.2, ease: "sine.inOut", yoyo: true, repeat: -1 });
     gsap.fromTo(mono, { rotationX: 6 }, { rotationX: -8, duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: -1 });
   }

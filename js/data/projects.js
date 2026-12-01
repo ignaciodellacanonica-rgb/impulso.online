@@ -1,28 +1,27 @@
 /* ==========================================================================
    js/data/projects.js
-   Array de proyectos. Las cards de "Trabajos" se generan desde acá.
-   Para agregar un trabajo nuevo: reemplazá uno de los "empty" por un
-   objeto con type: "real" (copiá el de Einar como modelo). No hace falta
-   tocar el HTML.
+   LISTA DE TRABAJOS
 
-   Campos de un proyecto real:
-   - name, category       → nombre y rubro (el rubro se muestra en mayúsculas)
+   Las cards de la sección "Trabajos" se arman desde esta lista (lo hace
+   js/modules/works.js). Para agregar un trabajo, reemplazá uno de los
+   lugares libres ("empty") por una copia del proyecto de Einar con tus
+   datos. No hace falta tocar el HTML.
+
+   Campos de un proyecto real (type: "real"):
+   - name / category      → nombre y rubro
    - url                  → link a la web en vivo
-   - desktop, mobile      → capturas (largas, de toda la página)
-   - challenge, solution  → textos del modal
-   - services             → etiquetas
+   - desktop / mobile     → capturas de la página completa
+   - challenge / solution → textos que se ven al abrir el proyecto
+   - services             → etiquetas (Web, Redes, Meta Ads...)
    ========================================================================== */
 
-export const PROJECTS = [
+const PROJECTS = [
   {
     type: "real",
-    id: "einar-cocina",
     name: "Einar Cocina",
     category: "Emprendimiento gastronómico",
-    // [PLACEHOLDER] Reemplazá por el link real de la web de Einar (ej: "https://einarcocina.com.ar")
-    url: "[LINK_WEB_EINAR]",
-    // [PLACEHOLDER] Capturas provisorias: reemplazá estos archivos por las
-    // capturas reales de la web (misma ruta y nombre, página completa).
+    url: "https://einarcocina.pages.dev/",
+    // Capturas de la página completa (si cambia la web, volvé a sacarlas y reemplazá estos archivos)
     desktop: "assets/img/works/einar-desktop.jpg",
     mobile: "assets/img/works/einar-mobile.jpg",
     challenge:
@@ -31,8 +30,23 @@ export const PROJECTS = [
       "Diseñamos su página web con el menú y un botón directo a WhatsApp, creamos contenido para Instagram con IA y armamos campañas en Meta Ads que llevan a los clientes directo a WhatsApp.",
     services: ["Web", "Redes", "Meta Ads"],
   },
-  // Lugares libres: muestran "Tu negocio puede estar acá" y abren WhatsApp
-  { type: "empty", id: "proximo-1", name: "Tu negocio", category: "Próximo proyecto" },
-  { type: "empty", id: "proximo-2", name: "Tu negocio", category: "Próximo proyecto" },
-  { type: "empty", id: "proximo-3", name: "Tu negocio", category: "Próximo proyecto" },
+
+  {
+    type: "real",
+    name: "María Cecilia Dupont",
+    category: "Terapeuta holística",
+    url: "https://mariaceciliadupont.pages.dev/",
+    // Capturas armadas desde "Landing Cecilia Dupont/capturas" (escritorio 1280 y móvil 375)
+    desktop: "assets/img/works/dupont-desktop.jpg",
+    mobile: "assets/img/works/dupont-mobile.jpg",
+    challenge:
+      "Cecilia hace constelaciones familiares y Sanación Mariana, online y en Núñez (CABA). La gente la descubría por Instagram, pero no había un lugar claro para conocer sus sesiones, leer testimonios y escribirle.",
+    solution:
+      "Diseñamos una landing de una sola página que explica cada servicio, muestra su proceso, sus encuentros grupales y testimonios reales, con preguntas frecuentes y un formulario que lleva directo a su WhatsApp.",
+    services: ["Landing page", "WhatsApp", "Diseño"],
+  },
+
+  // Lugares libres: muestran "Tu negocio puede estar acá" y abren WhatsApp.
+  { type: "empty", name: "Tu negocio", category: "Próximo proyecto" },
+  { type: "empty", name: "Tu negocio", category: "Próximo proyecto" },
 ];

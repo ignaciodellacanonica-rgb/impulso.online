@@ -1,41 +1,36 @@
 /* ==========================================================================
    js/modules/process.js
-   "Cómo trabajo": la línea naranja se dibuja con el scroll
-   (horizontal en desktop, vertical en celular) y cada paso se enciende
-   cuando la línea llega a él.
+   "CÓMO TRABAJO": la línea naranja se dibuja mientras scrolleás.
+
+   En compu la línea es horizontal (crece a lo ancho: scaleX) y en celular
+   es vertical (crece a lo alto: scaleY). Cada paso se pinta de naranja
+   cuando la línea llega hasta él.
    ========================================================================== */
-import { $, $$, motionOn } from "./utils.js";
 
-export function initProcess() {
-  const timeline = $(".timeline");
-  if (!timeline || !motionOn()) return;
-  const { gsap } = window;
-  const fill = $(".timeline__fill", timeline);
-  const steps = $$(".step", timeline);
+function iniciarProceso() {
+  if (!hayAnimaciones()) return;
 
-  // Enciende los pasos según el avance (0 → 1) de la línea
-  const update = (progress) => {
-    steps.forEach((s, i) => {
-      const at = steps.length > 1 ? i / (steps.length - 1) : 0;
-      s.classList.toggle("is-active", progress >= at * 0.98 && progress > 0.01);
-    });
-  };
+  const lineaTimeline = document.querySelector(".timeline");
+  const relleno = document.querySelector(".timeline__fill");
+  const pasos = document.querySelectorAll(".step");
+  const esCompu = window.matchMedia("(min-width: 900px)").matches;
+  const eje = esCompu ? "scaleX" : "scaleY";
 
-  // matchMedia de GSAP: crea/destruye la animación según el ancho
-  const mm = gsap.matchMedia();
-  const build = (axis) => {
-    gsap.fromTo(fill, { [axis]: 0 }, {
-      [axis]: 1,
-      ease: "none",
-      scrollTrigger: {
-        trigger: timeline,
-        start: "top 75%",
-        end: axis === "scaleX" ? "top 30%" : "bottom 60%",
-        scrub: 0.5,
-        onUpdate: (self) => update(self.progress),
+  gsap.fromTo(relleno, { [eje]: 0 }, {
+    [eje]: 1,
+    ease: "none",
+    scrollTrigger: {
+      trigger: lineaTimeline,
+      start: "top 75%",
+      end: esCompu ? "top 30%" : "bottom 60%",
+      scrub: 0.5,
+      // progress va de 0 (línea vacía) a 1 (línea completa).
+      onUpdate: function (estado) {
+        pasos.forEach(function (paso, i) {
+          const puntoDelPaso = i / (pasos.length - 1); // 0, 0.33, 0.66, 1
+          paso.classList.toggle("is-active", estado.progress > 0.01 && estado.progress >= puntoDelPaso * 0.98);
+        });
       },
-    });
-  };
-  mm.add("(min-width: 900px)", () => build("scaleX"));
-  mm.add("(max-width: 899px)", () => build("scaleY"));
+    },
+  });
 }

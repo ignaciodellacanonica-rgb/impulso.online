@@ -1,105 +1,97 @@
 /* ==========================================================================
    js/modules/works.js
-   Genera las cards de "Trabajos" desde js/data/projects.js.
-   - Hover / foco: el mockup sube y la captura hace scroll hacia abajo.
-   - Click en proyecto real: abre el modal con detalle.
-   - Click en lugar libre: abre WhatsApp ("quiero ser el próximo proyecto").
+   SECCIÓN "TRABAJOS"
+
+   Arma las cards desde js/data/projects.js:
+   - Proyecto real: al pasar el mouse la captura baja; al tocarlo se abre
+     una ventana con el detalle.
+   - Lugar libre: al tocarlo abre WhatsApp ("quiero ser el próximo proyecto").
    ========================================================================== */
-import { PROJECTS } from "../data/projects.js";
-import { waLink, WA_MESSAGES } from "../data/config.js";
-import { $, esc, ICONS } from "./utils.js";
-import { mockupHTML, measureMockups } from "./mockup.js";
-import { openModal } from "./modal.js";
 
-/** Dibuja la grilla de trabajos */
-export function initWorks() {
-  const grid = $("#worksGrid");
-  if (!grid) return;
+function iniciarTrabajos() {
+  const grilla = document.getElementById("worksGrid");
+  grilla.innerHTML = PROJECTS.map(crearCardTrabajo).join("");
+  medirCapturas(grilla);
 
-  grid.innerHTML = PROJECTS.map(cardHTML).join("");
-  measureMockups(grid);
+  grilla.querySelectorAll(".work[data-proyecto]").forEach(function (card) {
+    const proyecto = PROJECTS[Number(card.dataset.proyecto)];
 
-  // Auto-scroll de la captura al pasar el mouse o enfocar con teclado
-  grid.querySelectorAll(".work:not(.work--empty)").forEach((card) => {
-    const on = () => card.classList.add("is-scrolling");
-    const off = () => card.classList.remove("is-scrolling");
-    card.addEventListener("mouseenter", on);
-    card.addEventListener("mouseleave", off);
-    card.addEventListener("focus", on);
-    card.addEventListener("blur", off);
+    // La clase is-scrolling hace que la captura baje (ver components.css).
+    card.addEventListener("mouseenter", function () { card.classList.add("is-scrolling"); });
+    card.addEventListener("mouseleave", function () { card.classList.remove("is-scrolling"); });
 
-    // Click → modal del proyecto
-    card.addEventListener("click", () => {
-      const project = PROJECTS.find((p) => p.id === card.dataset.id);
-      if (project) openProject(project);
+    card.addEventListener("click", function () {
+      abrirProyecto(proyecto);
     });
   });
 }
 
-/* HTML de una card */
-function cardHTML(p) {
-  const info = `
+// HTML de una card. "indice" es la posición del proyecto en la lista.
+function crearCardTrabajo(proyecto, indice) {
+  const datos = `
     <div class="work__info">
       <div>
-        <h3 class="work__name">${esc(p.name)}</h3>
-        <span class="work__cat">${esc(p.category)}</span>
+        <h3 class="work__name">${proyecto.name}</h3>
+        <span class="work__cat">${proyecto.category}</span>
       </div>
-      <span class="work__arrow" aria-hidden="true">${ICONS.arrowUpRight}</span>
+      <span class="work__arrow" aria-hidden="true">${ICONOS.flecha}</span>
     </div>`;
 
-  // Lugar libre → link directo a WhatsApp
-  if (p.type === "empty") {
+  // Lugar libre → link directo a WhatsApp.
+  if (proyecto.type === "empty") {
     return `
       <li data-reveal>
-        <a class="work work--empty" href="${waLink(WA_MESSAGES.proximoProyecto)}" target="_blank" rel="noopener"
-           aria-label="Tu negocio puede estar acá: escribime por WhatsApp para ser el próximo proyecto">
-          <div class="work__media">${mockupHTML({ empty: true })}</div>
-          ${info}
+        <a class="work work--empty" href="${waLink(MENSAJE_PROXIMO_PROYECTO)}" target="_blank" rel="noopener"
+           aria-label="Tu negocio puede estar acá: escribime por WhatsApp">
+          <div class="work__media">${crearMockupVacio()}</div>
+          ${datos}
         </a>
       </li>`;
   }
 
-  // Proyecto real → botón que abre el modal
+  // Proyecto real → botón que abre la ventana con el detalle.
   return `
     <li data-reveal>
-      <button type="button" class="work" data-id="${esc(p.id)}" aria-haspopup="dialog"
-              aria-label="Ver proyecto ${esc(p.name)}">
-        <div class="work__media">${mockupHTML({ desktop: p.desktop, mobile: p.mobile, alt: `Web de ${p.name}` })}</div>
-        ${info}
+      <button type="button" class="work" data-proyecto="${indice}" aria-label="Ver proyecto ${proyecto.name}">
+        <div class="work__media">${crearMockup(proyecto.desktop, proyecto.mobile, proyecto.name)}</div>
+        ${datos}
       </button>
     </li>`;
 }
 
-/* Abre el modal con el detalle del proyecto */
-function openProject(p) {
-  const hasUrl = /^https?:\/\//.test(p.url || "");
-  const liveBtn = hasUrl
-    ? `<a class="btn btn--primary" href="${esc(p.url)}" target="_blank" rel="noopener"><span class="js-roll">Ver web en vivo</span> ${ICONS.arrowUpRight}</a>`
-    : `<a class="btn btn--primary" aria-disabled="true" tabindex="-1">Ver web en vivo (link próximamente)</a>`; // [PLACEHOLDER] se activa solo al cargar la URL en projects.js
+// Abre la ventana (modal) con el detalle del proyecto.
+function abrirProyecto(proyecto) {
+  // El botón "Ver web en vivo" solo funciona si el link empieza con http.
+  const tieneLink = proyecto.url.startsWith("http");
+  const botonWeb = tieneLink
+    ? `<a class="btn btn--primary" href="${proyecto.url}" target="_blank" rel="noopener"><span class="js-roll">Ver web en vivo</span></a>`
+    : `<span class="btn btn--primary" aria-disabled="true">Ver web en vivo (link próximamente)</span>`;
 
-  const html = `
+  const etiquetas = proyecto.services
+    .map(function (servicio) {
+      return `<span class="tag">${servicio}</span>`;
+    })
+    .join("");
+
+  abrirModal(`
     <article class="project">
-      <div class="project__mock is-looping">${mockupHTML({ desktop: p.desktop, mobile: p.mobile, alt: `Web de ${p.name}`, lazy: false })}</div>
-      <div class="project__info">
-        <span class="project__cat">${esc(p.category)}</span>
-        <h2 class="project__name">${esc(p.name)}</h2>
-        <div class="tags">${p.services.map((s) => `<span class="tag">${esc(s)}</span>`).join("")}</div>
-        <div class="project__block"><h3>// el desafío</h3><p>${esc(p.challenge)}</p></div>
-        <div class="project__block"><h3>// qué hicimos</h3><p>${esc(p.solution)}</p></div>
+      <div class="project__mock is-looping">${crearMockup(proyecto.desktop, proyecto.mobile, proyecto.name)}</div>
+      <div>
+        <span class="project__cat">${proyecto.category}</span>
+        <h2 class="project__name">${proyecto.name}</h2>
+        <div class="tags">${etiquetas}</div>
+        <div class="project__block"><h3>// el desafío</h3><p>${proyecto.challenge}</p></div>
+        <div class="project__block"><h3>// qué hicimos</h3><p>${proyecto.solution}</p></div>
         <div class="project__actions">
-          ${liveBtn}
-          <a class="btn btn--ghost" href="${waLink(WA_MESSAGES.auditoria)}" target="_blank" rel="noopener">${ICONS.whatsapp}<span class="js-roll">Quiero algo así</span></a>
+          ${botonWeb}
+          <a class="btn btn--ghost" href="${waLink(MENSAJE_AUDITORIA)}" target="_blank" rel="noopener">
+            ${ICONOS.whatsapp}<span class="js-roll">Quiero algo así</span>
+          </a>
         </div>
       </div>
-    </article>`;
+    </article>`, false);
 
-  openModal({
-    html,
-    label: `Proyecto ${p.name}`,
-    onOpen: (root) => {
-      measureMockups(root);
-      // Los botones nuevos también llevan rolling text
-      import("./rolling.js").then((m) => m.initRolling(root));
-    },
-  });
+  // Ya con el contenido adentro: medimos las capturas y aplicamos el rolling text.
+  medirCapturas(modal);
+  iniciarRolling(modal);
 }

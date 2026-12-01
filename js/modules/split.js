@@ -1,76 +1,65 @@
 /* ==========================================================================
    js/modules/split.js
-   Divide títulos en palabras o letras (spans) y los anima con GSAP cuando
-   entran en pantalla.
-   Uso en HTML:
-     <h2 data-split="words">...</h2>  → entra palabra por palabra
-     <h2 data-split="chars">...</h2>  → entra letra por letra
-   Respeta los spans internos (por ej. <span class="hl">) y los <br>.
+   TÍTULOS QUE ENTRAN PALABRA POR PALABRA
+
+   Busca los elementos con el atributo data-split, mete cada palabra en
+   dos <span> y las anima desde abajo cuando el título aparece en pantalla.
+
+   Cada palabra queda así:
+     <span class="split-word"><span class="split-inner">palabra</span></span>
+   .split-word recorta (overflow: hidden) y .split-inner es lo que se mueve.
+   Así la palabra parece "salir" desde una ranura.
    ========================================================================== */
-import { $$, motionOn } from "./utils.js";
 
-/** Divide el texto de un elemento. Devuelve los spans internos a animar */
-export function splitText(el, mode = "words") {
-  const inners = [];
-  if (mode === "chars") el.setAttribute("aria-label", el.textContent.replace(/\s+/g, " ").trim());
+function iniciarSplit() {
+  if (!hayAnimaciones()) return;
 
-  const walk = (node) => {
-    [...node.childNodes].forEach((child) => {
-      // Nodo de texto → lo partimos
-      if (child.nodeType === Node.TEXT_NODE) {
-        const frag = document.createDocumentFragment();
-        child.textContent.split(/(\s+)/).forEach((part) => {
-          if (!part) return;
-          if (/^\s+$/.test(part)) { frag.append(document.createTextNode(" ")); return; }
-          const word = document.createElement("span");
-          word.className = "split-word";
-          if (mode === "chars") {
-            word.setAttribute("aria-hidden", "true");
-            [...part].forEach((c) => {
-              const ch = document.createElement("span");
-              ch.className = "split-inner";
-              ch.textContent = c;
-              word.append(ch);
-              inners.push(ch);
-            });
-          } else {
-            const inner = document.createElement("span");
-            inner.className = "split-inner";
-            inner.textContent = part;
-            word.append(inner);
-            inners.push(inner);
-          }
-          frag.append(word);
-        });
-        child.replaceWith(frag);
-      }
-      // Elemento (span.hl, strong...) → entramos y seguimos partiendo
-      else if (child.nodeType === Node.ELEMENT_NODE && child.tagName !== "BR" && !child.hasAttribute("data-nosplit")) {
-        walk(child);
-      }
+  document.querySelectorAll("[data-split]").forEach(function (titulo) {
+    partirEnPalabras(titulo);
+
+    // El título del hero tiene su propia animación de entrada (hero.js).
+    if (titulo.closest(".hero")) return;
+
+    gsap.from(titulo.querySelectorAll(".split-inner"), {
+      yPercent: 110,        // empiezan un poco más abajo, escondidas
+      rotate: 4,
+      duration: 1,
+      ease: "power4.out",
+      stagger: 0.06,        // 0,06 s de diferencia entre palabra y palabra
+      scrollTrigger: { trigger: titulo, start: "top 88%" }, // arranca cuando el título entra en pantalla
     });
-  };
-  walk(el);
-  return inners;
+  });
 }
 
-/** Busca todos los [data-split] (fuera del hero) y los anima con scroll */
-export function initSplit() {
-  if (!motionOn()) return;
-  const { gsap } = window;
+/**
+ * Recorre el contenido del elemento y envuelve cada palabra en spans.
+ * Respeta las etiquetas de adentro (por ejemplo <span class="hl"> para
+ * las palabras naranjas). Si un elemento tiene data-nosplit, lo saltea.
+ */
+function partirEnPalabras(elemento) {
+  // Copiamos la lista porque la vamos a modificar mientras la recorremos.
+  const hijos = Array.from(elemento.childNodes);
 
-  $$("[data-split]").forEach((el) => {
-    const mode = el.dataset.split;
-    const inners = splitText(el, mode);
-    if (el.closest(".hero")) return; // el hero tiene su propia intro (hero.js)
+  hijos.forEach(function (hijo) {
+    // Caso 1: es texto → lo partimos en palabras.
+    if (hijo.nodeType === Node.TEXT_NODE) {
+      const palabras = hijo.textContent.trim().split(/\s+/).filter(Boolean);
+      if (palabras.length === 0) return;
 
-    gsap.from(inners, {
-      yPercent: 110,
-      rotate: mode === "chars" ? 8 : 4,
-      duration: mode === "chars" ? 0.8 : 1,
-      ease: "power4.out",
-      stagger: mode === "chars" ? 0.018 : 0.06,
-      scrollTrigger: { trigger: el, start: "top 88%", once: true },
-    });
+      const html = palabras
+        .map(function (palabra) {
+          return `<span class="split-word"><span class="split-inner">${palabra}</span></span>`;
+        })
+        .join(" ");
+
+      // Reemplazamos el texto por los spans (con espacios alrededor).
+      const temporal = document.createElement("span");
+      temporal.innerHTML = " " + html + " ";
+      hijo.replaceWith(...temporal.childNodes);
+    }
+    // Caso 2: es una etiqueta (como <span class="hl">) → entramos y seguimos partiendo.
+    else if (hijo.nodeType === Node.ELEMENT_NODE && !hijo.hasAttribute("data-nosplit")) {
+      partirEnPalabras(hijo);
+    }
   });
 }

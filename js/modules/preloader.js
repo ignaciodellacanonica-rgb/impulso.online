@@ -1,48 +1,52 @@
 /* ==========================================================================
    js/modules/preloader.js
-   Preloader de ~1,5 s: "Somos impulso.online" aparece letra por letra, la
-   flecha naranja sube y la pantalla negra se desliza hacia arriba.
-   Devuelve una Promise que se resuelve cuando el sitio ya se está revelando
-   (así el hero arranca su animación justo a tiempo).
+   PANTALLA DE CARGA (~1,5 s)
+
+   "Somos impulso.online" aparece letra por letra, la flecha naranja sube
+   y la pantalla negra se desliza hacia arriba para mostrar el sitio.
+
+   Recibe una función "alTerminar" que se ejecuta cuando el sitio ya se ve
+   (la usamos para arrancar la animación del hero).
+
+   Seguro: si algo falla, el CSS igual oculta el preloader a los 4 s
+   (ver css/sections/preloader.css).
    ========================================================================== */
-import { $, motionOn } from "./utils.js";
 
-export function runPreloader() {
-  return new Promise((resolve) => {
-    const el = $(".preloader");
-    const finish = () => {
-      document.body.classList.remove("is-loading");
-      el?.remove();
-      resolve();
-    };
-    if (!el) return finish();
+function iniciarPreloader(alTerminar) {
+  const preloader = document.querySelector(".preloader");
 
-    // Sin animaciones: lo sacamos directamente
-    if (!motionOn()) return finish();
+  function sacarPreloader() {
+    document.body.classList.remove("is-loading"); // vuelve a permitir el scroll
+    preloader.remove();
+    alTerminar();
+  }
 
-    // Dividimos el texto en letras (cada una en un <span class="ch">)
-    const text = $(".preloader__text", el);
-    const original = text.textContent.trim();
-    const hlFrom = original.indexOf(".online");
-    text.setAttribute("aria-label", original);
-    text.innerHTML = [...original]
-      .map((c, i) => `<span class="ch${i >= hlFrom && hlFrom > -1 ? " ch--hl" : ""}" aria-hidden="true">${c === " " ? "&nbsp;" : c}</span>`)
-      .join("");
+  // Sin animaciones: lo sacamos de una.
+  if (!hayAnimaciones()) {
+    sacarPreloader();
+    return;
+  }
 
-    const { gsap } = window;
-    const arrow = $(".preloader__arrow", el);
-    const tl = gsap.timeline({ onComplete: () => el.remove() });
+  // 1) Partimos el texto en letras: cada una dentro de su propio <span>.
+  const texto = preloader.querySelector(".preloader__text");
+  const letras = texto.textContent.split("");
+  const inicioNaranja = texto.textContent.indexOf(".online");
+  texto.innerHTML = letras
+    .map(function (letra, i) {
+      const clase = i >= inicioNaranja ? "ch ch--hl" : "ch"; // ".online" va en naranja
+      return `<span class="${clase}">${letra === " " ? "&nbsp;" : letra}</span>`;
+    })
+    .join("");
 
-    tl.fromTo(arrow, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "back.out(2)" }, 0)
-      .to(text.children, { opacity: 1, y: 0, duration: 0.3, stagger: 0.028, ease: "power3.out" }, 0.1)
-      // La flecha sube y se va, el texto se apaga
-      .to(arrow, { y: -70, opacity: 0, duration: 0.45, ease: "power3.in" }, 0.95)
-      .to(text, { opacity: 0, y: -12, duration: 0.3 }, 1)
-      // La cortina negra sube y revela el sitio
-      .to(el, { yPercent: -100, duration: 0.65, ease: "power4.inOut" }, 1.1)
-      .add(() => { document.body.classList.remove("is-loading"); resolve(); }, 1.2);
+  // 2) Animación con una línea de tiempo de GSAP.
+  //    El número del final de cada paso es el segundo en que empieza.
+  const flecha = preloader.querySelector(".preloader__arrow");
+  const animacion = gsap.timeline({ onComplete: sacarPreloader });
 
-    // Seguridad: si algo falla, nunca dejar el sitio tapado
-    setTimeout(finish, 4000);
-  });
+  animacion
+    .from(flecha, { y: 40, opacity: 0, duration: 0.45, ease: "back.out(2)" }, 0)        // aparece la flecha
+    .to(texto.children, { opacity: 1, y: 0, duration: 0.3, stagger: 0.028 }, 0.1)     // letra por letra
+    .to(flecha, { y: -70, opacity: 0, duration: 0.45, ease: "power3.in" }, 0.95)       // la flecha sube
+    .to(texto, { opacity: 0, duration: 0.3 }, 1)                                       // se apaga el texto
+    .to(preloader, { yPercent: -100, duration: 0.65, ease: "power4.inOut" }, 1.1);     // la cortina sube
 }

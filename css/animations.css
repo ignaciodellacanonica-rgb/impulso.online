@@ -41,7 +41,7 @@
   to { transform: translateY(-50%); }
 }
 
-/* Captura en loop (showreel sin video) */
+/* Captura en loop (ventana del proyecto) */
 @keyframes shotLoop {
   0%, 8% { transform: translateY(0); }
   92%, 100% { transform: translateY(calc(-1 * var(--dist, 0px))); }
@@ -55,15 +55,10 @@
 }
 @keyframes angRotate { to { --ang: 360deg; } }
 
-/* Entrada de pasos del quiz */
+/* Entrada de cada paso del "Plan a medida" */
 @keyframes stepIn {
   from { opacity: 0; transform: translateX(30px); }
   to { opacity: 1; transform: none; }
-}
-@keyframes popIn {
-  0% { opacity: 0; transform: scale(0.85) translateY(20px); }
-  60% { opacity: 1; transform: scale(1.03); }
-  100% { opacity: 1; transform: none; }
 }
 
 /* --------------------------------------------------------------------------
@@ -90,7 +85,7 @@ html.js.motion [data-reveal] { opacity: 0; transform: translateY(40px); }
   .marquee__track { transform: none !important; }
 }
 
-/* Sin movimiento: la captura del showreel queda quieta arriba */
+/* Sin movimiento: la captura en loop queda quieta arriba */
 @media (prefers-reduced-motion: reduce) {
   .is-looping .scrollshot { animation: none !important; transform: none !important; }
 }

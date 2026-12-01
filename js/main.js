@@ -1,72 +1,45 @@
 /* ==========================================================================
    js/main.js
-   Punto de entrada: inicializa todos los módulos en el orden correcto.
-   1) Contenido generado desde /js/data (trabajos, packs, quiz) y links.
-   2) Efectos de interfaz (rolling text, cursor, header, scroll suave).
-   3) Animaciones con scroll (split, reveal, showreel, timeline...).
-   4) Preloader → intro del hero.
+   PUNTO DE PARTIDA: arranca todo en orden.
+
+   Los demás archivos solo DEFINEN funciones (iniciarTrabajos, iniciarQuiz...).
+   Este archivo es el que las LLAMA. Se carga último en index.html, así
+   cuando corre ya existen todas las funciones y todo el HTML.
    ========================================================================== */
-import { motionOn } from "./modules/utils.js";
-import { initWhatsApp } from "./modules/whatsapp.js";
-import { initWorks } from "./modules/works.js";
-import { initPricing } from "./modules/pricing.js";
-import { initQuiz } from "./modules/quiz.js";
-import { initModal } from "./modules/modal.js";
-import { initAbout } from "./modules/about.js";
-import { initFaq } from "./modules/faq.js";
-import { initRolling } from "./modules/rolling.js";
-import { initCursor } from "./modules/cursor.js";
-import { initSmooth } from "./modules/smooth.js";
-import { initHeader } from "./modules/header.js";
-import { initSplit } from "./modules/split.js";
-import { initReveal } from "./modules/reveal.js";
-import { initHero, prepareHero, introHero } from "./modules/hero.js";
-import { initHeroCanvas } from "./modules/heroCanvas.js";
-import { initShowreel } from "./modules/showreel.js";
-import { initProcess } from "./modules/process.js";
-import { initCtaFinal } from "./modules/ctaFinal.js";
-import { runPreloader } from "./modules/preloader.js";
 
-/* Clases en <html> que usa el CSS: .js (hay JS) y .motion (animaciones activas) */
-const html = document.documentElement;
-if (motionOn()) html.classList.add("motion");
-if (window.gsap && window.ScrollTrigger) window.gsap.registerPlugin(window.ScrollTrigger);
+// La clase "motion" en <html> le avisa al CSS que hay animaciones
+// (sin ella, nada arranca escondido; ver css/animations.css).
+if (hayAnimaciones()) {
+  document.documentElement.classList.add("motion");
+  gsap.registerPlugin(ScrollTrigger);
+}
 
-/* 1) Contenido dinámico */
-initWhatsApp();
-initWorks();
-initPricing();
-initQuiz();
-initModal();
-initAbout();
-initFaq();
+// 1) Contenido que se arma desde js/data/
+iniciarWhatsApp();
+iniciarRedes();
+iniciarTrabajos();
+iniciarPacks();
+iniciarQuiz();
 
-/* 2) Interfaz */
-initRolling();
-initCursor();
-initSmooth();
-initHeader();
+// 2) Partes interactivas
+iniciarModal();
+iniciarSobreMi();
+iniciarFaq();
+iniciarRolling();
+iniciarCursor();
+iniciarScrollSuave();
+iniciarHeader();
 
-/* 3) Animaciones */
-initSplit();       // divide títulos (incluido el del hero)
-prepareHero();     // deja el hero listo para su intro
-initHero();
-initHeroCanvas(document.querySelector(".hero__canvas"));
-initReveal();
-initShowreel();
-initProcess();
-initCtaFinal();
+// 3) Animaciones
+iniciarSplit();   // va antes que el hero: parte su título en palabras
+iniciarHero();
+iniciarFondosDeCodigo();
+iniciarReveal();
+iniciarProceso();
 
-/* 4) Preloader → intro del hero */
-runPreloader().then(() => {
-  introHero();
-  window.ScrollTrigger?.refresh();
+// 4) Pantalla de carga → cuando termina, entra el hero
+iniciarPreloader(function () {
+  mostrarHero();
+  // Recalcula las posiciones de las animaciones de scroll (ya cargó todo).
+  if (hayAnimaciones()) ScrollTrigger.refresh();
 });
-
-/* Recalcula posiciones de ScrollTrigger cuando terminan de cargar fuentes e imágenes */
-document.fonts?.ready.then(() => window.ScrollTrigger?.refresh());
-window.addEventListener("load", () => window.ScrollTrigger?.refresh());
-
-/* Año del footer automático */
-const year = document.querySelector("[data-year]");
-if (year) year.textContent = new Date().getFullYear();

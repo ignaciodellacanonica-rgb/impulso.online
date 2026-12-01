@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
   <!-- ===================== SEO básico ===================== -->
-  <title>impulso.online · Webs, redes y Meta Ads para negocios de zona sur</title>
-  <meta name="description" content="Hacemos que tu negocio venda más: páginas web, manejo de Instagram y publicidad en Meta Ads para negocios de Lanús, Lomas de Zamora y Banfield. Pedí tu auditoría gratis.">
-  <meta name="theme-color" content="#0B0F1A">
+  <title>impulso.online · Webs, redes y Meta Ads para que tu negocio venda más</title>
+  <meta name="description" content="Impulsamos tu negocio para subir tus ventas: páginas web, manejo de redes sociales y publicidad en Meta Ads. Pedí tu auditoría gratis.">
+  <meta name="theme-color" content="#000000">
   <!-- [PLACEHOLDER] Reemplazá por tu dominio real cuando lo tengas -->
   <link rel="canonical" href="https://impulso.online/">
 
@@ -16,7 +16,7 @@
   <meta property="og:locale" content="es_AR">
   <meta property="og:site_name" content="impulso.online">
   <meta property="og:title" content="impulso.online · Hacemos que tu negocio venda más">
-  <meta property="og:description" content="Webs, redes y publicidad para negocios de zona sur. Pedí tu auditoría gratis.">
+  <meta property="og:description" content="Webs, redes y publicidad para que tu negocio venda más. Pedí tu auditoría gratis.">
   <!-- [PLACEHOLDER] Las URLs de og:url y og:image tienen que ser absolutas con tu dominio real -->
   <meta property="og:url" content="https://impulso.online/">
   <meta property="og:image" content="https://impulso.online/assets/img/og-image.jpg">
@@ -45,7 +45,6 @@
   <link rel="stylesheet" href="css/sections/hero.css">
   <link rel="stylesheet" href="css/sections/problem.css">
   <link rel="stylesheet" href="css/sections/works.css">
-  <link rel="stylesheet" href="css/sections/showreel.css">
   <link rel="stylesheet" href="css/sections/process.css">
   <link rel="stylesheet" href="css/sections/packs.css">
   <link rel="stylesheet" href="css/sections/quiz.css">
@@ -53,21 +52,20 @@
   <link rel="stylesheet" href="css/sections/faq.css">
   <link rel="stylesheet" href="css/sections/contact.css">
 
-  <!-- Datos estructurados: negocio local (ayuda a Google) -->
+  <!-- Datos estructurados: info del negocio (ayuda a Google) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": "impulso.online",
-    "description": "Páginas web, manejo de redes sociales y publicidad en Meta Ads para negocios locales.",
-    "areaServed": ["Lanús", "Lomas de Zamora", "Banfield"],
+    "description": "Páginas web, manejo de redes sociales y publicidad en Meta Ads para negocios.",
     "telephone": "+5491138146213",
     "sameAs": ["https://www.instagram.com/impulso.online.ar/"]
   }
   </script>
 </head>
 
-<body class="is-loading">
+<body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
 
   <!-- ===================== PRELOADER ===================== -->
@@ -92,45 +90,38 @@
   </div>
 
   <!-- ===================== HEADER ===================== -->
+  <!-- Header: logo bien a la izquierda y botón del menú bien a la derecha -->
   <header class="header">
-    <div class="container header__bar">
-      <a class="header__logo" href="#inicio" aria-label="impulso.online — ir al inicio">
-        <img src="assets/img/logo-horizontal.png" alt="impulso.online" width="900" height="151">
-      </a>
-    </div>
+    <a class="header__logo" href="#inicio" aria-label="impulso.online — ir al inicio">
+      <img src="assets/img/logo-horizontal.png" alt="impulso.online" width="900" height="151">
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+      <span class="menu-btn__lines" aria-hidden="true"><span></span><span></span></span>
+    </button>
   </header>
 
-  <!-- Botón circular del menú (fuera del header para quedar arriba del menú) -->
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
-    <span class="menu-btn__lines" aria-hidden="true"><span></span><span></span></span>
-  </button>
-
-  <!-- Menú fullscreen -->
-  <nav class="menu" id="menu" aria-label="Menú principal" aria-hidden="true" inert>
-    <div class="container menu__inner">
-      <ul class="menu__links">
-        <li><a href="#problema">El problema</a></li>
-        <li><a href="#trabajos">Trabajos</a></li>
-        <li><a href="#proceso">Cómo trabajo</a></li>
-        <li><a href="#packs">Packs</a></li>
-        <li><a href="#test">¿Cuál me conviene?</a></li>
-        <li><a href="#sobre-mi">Sobre mí</a></li>
-        <li><a href="#faq">Preguntas</a></li>
-        <li><a href="#contacto">Contacto</a></li>
-      </ul>
-      <div class="menu__foot">
-        <a class="btn btn--primary" data-wa="auditoria"><span class="js-roll">Pedí tu auditoría gratis</span></a>
-        <a data-ig><span data-ig-user>@impulso.online.ar</span></a>
-        <span>📍 Lanús · Lomas de Zamora · Banfield</span>
-      </div>
-    </div>
+  <!-- Menú: panel chico que sale desde la derecha -->
+  <nav class="menu" id="menu" aria-label="Menú principal" inert>
+    <ul class="menu__links">
+      <li><a href="#problema">El problema</a></li>
+      <li><a href="#trabajos">Trabajos</a></li>
+      <li><a href="#proceso">Cómo trabajo</a></li>
+      <li><a href="#packs">Packs completos</a></li>
+      <li><a href="#webs">Páginas web</a></li>
+      <li><a href="#marketing">Marketing</a></li>
+      <li><a href="#test">Plan a medida</a></li>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#faq">Preguntas</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a class="btn btn--primary btn--block menu__cta" data-wa="auditoria"><span class="js-roll">Pedí tu auditoría gratis</span></a>
   </nav>
 
   <main id="main">
 
     <!-- ===================== 1. HERO ===================== -->
     <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <canvas class="hero__canvas" aria-hidden="true"></canvas>
+      <canvas class="code-canvas" aria-hidden="true"></canvas>
 
       <div class="container hero__grid">
         <!-- Izquierda: titular con palabra rotativa -->
@@ -147,7 +138,7 @@
 
         <!-- Centro: monograma IO (SVG inline, animable) -->
         <div class="mono-wrap" aria-hidden="true">
-          <svg class="mono" viewBox="6 20 228 156" role="img">
+          <svg class="mono" viewBox="6 20 228 156">
             <defs>
               <linearGradient id="monoArrow" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stop-color="#FF9A3C"/><stop offset="1" stop-color="#FF6B2C"/>
@@ -171,7 +162,7 @@
 
         <!-- Derecha: bajada + CTAs -->
         <div class="hero__right">
-          <p class="hero__lead"><strong>Webs, redes y publicidad</strong> para negocios de zona sur.</p>
+          <p class="hero__lead"><strong>Impulsamos tu negocio</strong> para subir tus ventas.</p>
           <div class="hero__ctas">
             <a class="btn btn--primary" data-wa="auditoria">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Z"/></svg>
@@ -189,15 +180,15 @@
       </a>
 
       <!-- Cinta infinita de servicios (grupo duplicado para el loop) -->
-      <div class="marquee" aria-label="Servicios: Páginas web, Instagram, Meta Ads, Google Maps, Contenido con IA, WhatsApp Business">
+      <div class="marquee" aria-label="Servicios: Páginas web, Redes sociales, Meta Ads, Google Maps, Contenido con IA, WhatsApp Business">
         <div class="marquee__track" aria-hidden="true">
           <div class="marquee__group">
-            <span class="marquee__item">Páginas web</span><span class="marquee__item">Instagram</span><span class="marquee__item">Meta Ads</span><span class="marquee__item">Google Maps</span><span class="marquee__item">Contenido con IA</span><span class="marquee__item">WhatsApp Business</span>
-            <span class="marquee__item">Páginas web</span><span class="marquee__item">Instagram</span><span class="marquee__item">Meta Ads</span><span class="marquee__item">Google Maps</span><span class="marquee__item">Contenido con IA</span><span class="marquee__item">WhatsApp Business</span>
+            <span class="marquee__item">Páginas web</span><span class="marquee__item">Redes sociales</span><span class="marquee__item">Meta Ads</span><span class="marquee__item">Google Maps</span><span class="marquee__item">Contenido con IA</span><span class="marquee__item">WhatsApp Business</span>
+            <span class="marquee__item">Páginas web</span><span class="marquee__item">Redes sociales</span><span class="marquee__item">Meta Ads</span><span class="marquee__item">Google Maps</span><span class="marquee__item">Contenido con IA</span><span class="marquee__item">WhatsApp Business</span>
           </div>
           <div class="marquee__group">
-            <span class="marquee__item">Páginas web</span><span class="marquee__item">Instagram</span><span class="marquee__item">Meta Ads</span><span class="marquee__item">Google Maps</span><span class="marquee__item">Contenido con IA</span><span class="marquee__item">WhatsApp Business</span>
-            <span class="marquee__item">Páginas web</span><span class="marquee__item">Instagram</span><span class="marquee__item">Meta Ads</span><span class="marquee__item">Google Maps</span><span class="marquee__item">Contenido con IA</span><span class="marquee__item">WhatsApp Business</span>
+            <span class="marquee__item">Páginas web</span><span class="marquee__item">Redes sociales</span><span class="marquee__item">Meta Ads</span><span class="marquee__item">Google Maps</span><span class="marquee__item">Contenido con IA</span><span class="marquee__item">WhatsApp Business</span>
+            <span class="marquee__item">Páginas web</span><span class="marquee__item">Redes sociales</span><span class="marquee__item">Meta Ads</span><span class="marquee__item">Google Maps</span><span class="marquee__item">Contenido con IA</span><span class="marquee__item">WhatsApp Business</span>
           </div>
         </div>
       </div>
@@ -205,10 +196,13 @@
 
     <!-- ===================== 2. EL PROBLEMA ===================== -->
     <section class="section problem" id="problema" aria-labelledby="problema-title">
+      <canvas class="code-canvas code-canvas--suave" aria-hidden="true"></canvas>
       <div class="container">
         <div class="section-head section-head--center">
           <p class="eyebrow">el problema</p>
-          <h2 class="section-title" id="problema-title" data-split="words">¿Tu negocio tiene Instagram pero <span class="hl">no vende?</span></h2>
+          <h2 class="section-title" id="problema-title" data-split="words">¿Tu negocio tiene redes pero <span class="hl">no vende?</span></h2>
+          <!-- Logos de redes: los arma js/modules/redes.js -->
+          <div class="redes" data-redes></div>
         </div>
 
         <ul class="problem__cards">
@@ -247,7 +241,7 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">portfolio</p>
-          <h2 class="section-title" id="trabajos-title" data-split="chars">Trabajos</h2>
+          <h2 class="section-title" id="trabajos-title" data-split>Trabajos</h2>
           <p class="section-sub" data-reveal>Negocios reales que ya están vendiendo online.</p>
         </div>
         <!-- Las cards se generan desde js/data/projects.js (módulo works.js) -->
@@ -255,19 +249,7 @@
       </div>
     </section>
 
-    <!-- ===================== 4. SHOWREEL ===================== -->
-    <section class="showreel" id="showreel" aria-labelledby="showreel-title">
-      <div class="showreel__pin">
-        <div class="showreel__frame">
-          <!-- Video o mockup: lo decide js/modules/showreel.js según SHOWREEL_VIDEO -->
-          <div class="showreel__stage"></div>
-          <div class="showreel__shade" aria-hidden="true"></div>
-          <h2 class="showreel__title" id="showreel-title">Mirá cómo <span class="hl">trabajamos</span></h2>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== 5. CÓMO TRABAJO ===================== -->
+    <!-- ===================== 4. CÓMO TRABAJO ===================== -->
     <section class="section process" id="proceso" aria-labelledby="proceso-title">
       <div class="container">
         <div class="section-head">
@@ -301,42 +283,117 @@
       </div>
     </section>
 
-    <!-- ===================== 6. PACKS ===================== -->
-    <section class="section packs" id="packs" aria-labelledby="packs-title">
+    <!-- ===================== 5. PRECIOS =====================
+         Tres apartados chicos. Las cards se arman desde js/data/packs.js
+         (módulo pricing.js). En celular cada grilla es un carrusel. -->
+
+    <!-- 5a. Packs completos: web + redes + publicidad -->
+    <section class="section precios" id="packs" aria-labelledby="packs-title">
       <div class="container">
-        <div class="section-head section-head--center packs__head">
-          <p class="eyebrow">packs</p>
-          <h2 class="section-title" id="packs-title" data-split="words">Elegí cómo querés <span class="hl">crecer</span></h2>
+        <div class="section-head section-head--center">
           <span class="badge badge--naranja badge--pulse"><span class="badge__dot" aria-hidden="true"></span>Precios de lanzamiento</span>
+          <h2 class="section-title" id="packs-title" data-split="words">Packs <span class="hl">completos</span></h2>
+          <p class="section-sub">Web, redes y publicidad en un solo lugar.</p>
         </div>
-        <!-- Las cards se generan desde js/data/packs.js (módulo pricing.js) -->
         <div class="packs__grid" id="packsGrid"></div>
+        <p class="deslizar">deslizá para ver más →</p>
+      </div>
+    </section>
+
+    <!-- 5b. Páginas web / sistemas -->
+    <section class="section precios" id="webs" aria-labelledby="webs-title">
+      <canvas class="code-canvas code-canvas--suave" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="section-head section-head--center">
+          <p class="eyebrow">sistemas y páginas web</p>
+          <h2 class="section-title" id="webs-title" data-split="words">Solo la <span class="hl">web</span></h2>
+        </div>
+        <div class="packs__grid packs__grid--4" id="webGrid"></div>
+        <p class="deslizar">deslizá para ver más →</p>
         <div class="packs__notes" data-reveal>
-          <p>El dominio propio (<strong>tunegocio.com.ar</strong>) se cotiza aparte y queda a tu nombre.</p>
-          <p>🛡️ <strong>Garantía:</strong> si no te gusta el diseño, lo rehago sin costo.</p>
+          <p>La web se paga <strong>una sola vez</strong>. El dominio (<strong>tunegocio.com.ar</strong>) va aparte: queda a tu nombre y se renueva una vez por año.</p>
+          <p>🛡️ <strong>Garantía:</strong> si no te gusta el diseño, lo rehacemos sin costo.</p>
         </div>
       </div>
     </section>
 
-    <!-- ===================== 7. RECOMENDADOR (quiz) ===================== -->
+    <!-- 5c. Marketing / publicidad -->
+    <section class="section precios" id="marketing" aria-labelledby="marketing-title">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <p class="eyebrow">marketing y publicidad</p>
+          <h2 class="section-title" id="marketing-title" data-split="words">Redes y <span class="hl">publicidad</span></h2>
+          <div class="redes redes--chicas" data-redes></div>
+        </div>
+        <div class="packs__grid" id="marketingGrid"></div>
+        <p class="deslizar">deslizá para ver más →</p>
+      </div>
+    </section>
+
+    <!-- ===================== 6. PLAN A MEDIDA (2 pasos → WhatsApp) =====================
+         Lo maneja js/modules/quiz.js: muestra un paso por vez y, al final,
+         abre WhatsApp con el mensaje armado con las respuestas. -->
     <section class="section quiz-section" id="test" aria-labelledby="test-title">
       <div class="container">
         <div class="section-head section-head--center">
-          <p class="eyebrow">test rápido</p>
-          <h2 class="section-title" id="test-title" data-split="words">¿No sabés cuál elegir? <span class="hl">Respondé 3 preguntas.</span></h2>
+          <p class="eyebrow">plan a medida</p>
+          <h2 class="section-title" id="test-title" data-split="words">¿No sabés cuál elegir? <span class="hl">Contame tu caso.</span></h2>
+          <p class="section-sub">Respondé 2 preguntas y te armo un presupuesto o un plan para tu negocio.</p>
         </div>
-        <div class="quiz" id="quiz" data-reveal>
-          <div class="quiz__progress" role="progressbar" aria-label="Progreso del test" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-            <div class="quiz__bar"></div>
+
+        <form class="quiz" id="quiz" data-reveal novalidate>
+          <div class="quiz__progress" aria-hidden="true"><div class="quiz__bar"></div></div>
+          <div class="quiz__meta"><span class="quiz__step-label">Paso 1 de 2</span><span>~1 minuto</span></div>
+
+          <!-- Paso 1: el negocio -->
+          <div class="quiz__step" data-paso="1">
+            <h3 class="quiz__q">¿Cómo se llama tu negocio y a qué se dedica?</h3>
+            <div class="quiz__fields">
+              <label class="campo">
+                <span>Nombre del negocio</span>
+                <input type="text" name="nombre" placeholder="Ej: Panadería Don Luis" autocomplete="organization" required>
+              </label>
+              <label class="campo">
+                <span>Rubro</span>
+                <input type="text" name="rubro" placeholder="Ej: gastronomía, ropa, estética..." required>
+              </label>
+            </div>
+            <p class="quiz__error" aria-live="polite"></p>
+            <div class="quiz__actions">
+              <button type="button" class="btn btn--primary quiz__next"><span class="js-roll">Siguiente →</span></button>
+            </div>
           </div>
-          <div class="quiz__meta"><span class="quiz__step-label">Pregunta 1 de 3</span><span>~20 segundos</span></div>
-          <!-- Las preguntas las arma js/modules/quiz.js -->
-          <div class="quiz__body"></div>
-        </div>
+
+          <!-- Paso 2: lo que quiere mejorar -->
+          <div class="quiz__step" data-paso="2" hidden>
+            <h3 class="quiz__q">¿Qué querés mejorar o automatizar?</h3>
+            <!-- Ideas rápidas: al tocarlas se suman al texto -->
+            <div class="quiz__chips">
+              <button type="button" class="chip">Vender más</button>
+              <button type="button" class="chip">Responder mensajes automáticamente</button>
+              <button type="button" class="chip">Tener mi web o tienda online</button>
+              <button type="button" class="chip">Manejar mis redes</button>
+              <button type="button" class="chip">Hacer publicidad</button>
+              <button type="button" class="chip">Aparecer en Google</button>
+            </div>
+            <label class="campo">
+              <span>Contame tu problema o lo que buscás</span>
+              <textarea name="objetivo" rows="3" placeholder="Ej: me escriben mucho por Instagram y no doy abasto respondiendo..." required></textarea>
+            </label>
+            <p class="quiz__error" aria-live="polite"></p>
+            <div class="quiz__actions">
+              <button type="button" class="quiz__back">← Volver</button>
+              <button type="submit" class="btn btn--primary">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Z"/></svg>
+                <span class="js-roll">Enviar por WhatsApp</span>
+              </button>
+            </div>
+          </div>
+        </form>
       </div>
     </section>
 
-    <!-- ===================== 8. SOBRE MÍ ===================== -->
+    <!-- ===================== 7. SOBRE MÍ ===================== -->
     <section class="section about" id="sobre-mi" aria-labelledby="about-title">
       <div class="container about__grid">
         <div class="about__photo" data-reveal>
@@ -346,9 +403,9 @@
           <p class="eyebrow">sobre mí</p>
           <h2 class="section-title" id="about-title" data-split="words">Detrás de <span class="hl">impulso.online</span></h2>
           <div class="about__text" data-reveal style="margin-top: 1.75rem">
-            <p>Soy <strong>Nacho</strong>. Desde chico me atraen la tecnología y las redes, y hoy uso las dos para que los negocios de mi zona vendan más.</p>
+            <p>Soy <strong>Nacho</strong>. Desde chico me atraen la tecnología y las redes, y hoy uso las dos para que los negocios vendan más.</p>
             <p>Me formé como Community Manager y Desarrollador Web, y aprendí a hacer publicidad trabajando en negocios reales.</p>
-            <p>Creo que cualquier negocio de barrio merece verse y vender como una marca grande. Sigo estudiando todo el tiempo para que mis clientes tengan cada vez mejores resultados.</p>
+            <p>Creo que cualquier negocio, sin importar su tamaño, merece verse y vender como una marca grande. Sigo estudiando todo el tiempo para que mis clientes tengan cada vez mejores resultados.</p>
           </div>
           <div class="certs" data-reveal>
             <p class="certs__label">// certificados coderhouse — tocá para ver</p>
@@ -367,7 +424,7 @@
       </div>
     </section>
 
-    <!-- ===================== 9. PREGUNTAS FRECUENTES ===================== -->
+    <!-- ===================== 8. PREGUNTAS FRECUENTES ===================== -->
     <section class="section faq" id="faq" aria-labelledby="faq-title">
       <div class="container">
         <div class="section-head section-head--center">
@@ -376,35 +433,71 @@
         </div>
         <div class="faq__list" data-reveal>
           <div class="faq__item">
-            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-1">¿Cuánto tarda en estar lista mi web?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-1">¿El precio de la web se paga una sola vez?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-1" inert><div><p><strong>Sí.</strong> Los planes Básico, Ventas y Con Panel se abonan una única vez: no hay cuotas ni cargos mensuales por la web. La única excepción es <strong>Gestión mensual</strong>, que no tiene costo de creación y se abona por mes.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-2">¿Tengo que pagar mantenimiento?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-2" inert><div><p><strong>No, es totalmente opcional.</strong> Tu web sigue funcionando sin mantenimiento. Si preferís que nos ocupemos de los cambios y actualizaciones, podés sumarlo cuando lo necesites.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-3">¿Cuánto cuesta un dominio .com.ar?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-3" inert><div><p>El valor de referencia publicado por <strong>NIC Argentina</strong> es de aproximadamente <strong>$8.500 por año</strong>. Se abona aparte del plan y el importe puede variar si NIC Argentina actualiza sus aranceles.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-4">¿El dominio queda a mi nombre?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-4" inert><div><p><strong>Sí.</strong> El dominio (por ejemplo, tunegocio.com.ar) se registra a tu nombre: es tuyo y lo conservás siempre.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-5">¿Tengo que pagar el dominio todos los meses?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-5" inert><div><p><strong>No.</strong> El dominio se renueva <strong>una vez por año</strong>, no todos los meses.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-6">¿Puedo empezar sin dominio propio?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-6" inert><div><p><strong>Sí.</strong> Podés lanzar tu web con una dirección gratuita (del estilo tunegocio.pages.dev) y sumar tu dominio .com.ar más adelante, cuando quieras.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-7">¿La web funciona en celulares?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-7" inert><div><p><strong>Sí.</strong> Todas las webs se adaptan automáticamente a <strong>celular, tablet y compu</strong>, para que se vean y funcionen bien en cualquier pantalla.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-8">¿Necesito saber programar?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-8" inert><div><p><strong>No.</strong> No hace falta ningún conocimiento técnico, ni para usar la web ni para manejar el panel de administración: todo se hace con unos pocos clics.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-9">¿Mi web va a aparecer en Google?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-9" inert><div><p>Queda preparada con <strong>SEO básico</strong> para que Google la encuentre y la muestre en sus resultados. La posición en la que aparece depende de la competencia de tu rubro y del tiempo, así que nadie puede garantizar el primer lugar.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-10">¿Y si necesito algo que no está en ningún plan?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-10" inert><div><p><strong>Lo hablamos.</strong> Contanos qué necesitás y te armamos un presupuesto a medida. Podés escribirnos directo desde <a href="#test">Plan a medida</a>.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-11">¿Cuánto tarda en estar lista mi web?<span class="faq__icon" aria-hidden="true"></span></button></h3>
             <!-- [PLACEHOLDER] Ajustá el plazo a tu forma real de trabajo -->
-            <div class="faq__a" id="faq-1" inert><div><p>Entre <strong>7 y 10 días hábiles</strong> desde que me pasás los textos, fotos y datos de tu negocio. Antes de publicarla te la muestro para que la apruebes.</p></div></div>
+            <div class="faq__a" id="faq-11" inert><div><p>Entre <strong>7 y 10 días hábiles</strong> desde que nos pasás los textos, fotos y datos de tu negocio. Antes de publicarla te la mostramos para que la apruebes.</p></div></div>
           </div>
           <div class="faq__item">
-            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-2">¿El dominio es mío?<span class="faq__icon" aria-hidden="true"></span></button></h3>
-            <div class="faq__a" id="faq-2" inert><div><p><strong>Sí, 100% tuyo.</strong> El dominio (tunegocio.com.ar) se registra a tu nombre. Se cotiza aparte porque depende de cuál elijas.</p></div></div>
+            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-12">¿Tengo que firmar un contrato largo?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-12" inert><div><p><strong>No.</strong> Los planes mensuales son mes a mes: podés darlos de baja cuando quieras.</p></div></div>
           </div>
           <div class="faq__item">
-            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-3">¿Tengo que firmar un contrato largo?<span class="faq__icon" aria-hidden="true"></span></button></h3>
-            <div class="faq__a" id="faq-3" inert><div><p><strong>No.</strong> Los packs mensuales son mes a mes. Solo si querés los bonus (web al 50% con Impulso o web gratis con Ventas) te pido quedarte un mínimo de 3 meses.</p></div></div>
+            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-13">¿La inversión en anuncios está incluida?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-13" inert><div><p><strong>No.</strong> Los planes con publicidad incluyen armar, manejar y optimizar las campañas. La inversión en anuncios la abonás directo a Meta con tu tarjeta, y vos decidís cuánto destinar. En la auditoría te recomendamos un monto según tu negocio.</p></div></div>
           </div>
           <div class="faq__item">
-            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-4">¿La plata de los anuncios está incluida?<span class="faq__icon" aria-hidden="true"></span></button></h3>
-            <div class="faq__a" id="faq-4" inert><div><p><strong>No.</strong> El pack Ventas incluye armar, manejar y optimizar las campañas. La inversión en anuncios la pagás directo a Meta con tu tarjeta, y vos decidís cuánto poner. Te recomiendo un monto según tu negocio en la auditoría.</p></div></div>
-          </div>
-          <div class="faq__item">
-            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-5">¿Qué pasa si no me gusta el diseño?<span class="faq__icon" aria-hidden="true"></span></button></h3>
-            <div class="faq__a" id="faq-5" inert><div><p><strong>Lo rehago sin costo.</strong> Es la garantía: no publicamos nada hasta que te guste.</p></div></div>
+            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-14">¿Qué pasa si no me gusta el diseño?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-14" inert><div><p><strong>Lo rehacemos sin costo.</strong> Es nuestra garantía: no publicamos nada hasta que estés conforme.</p></div></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================== 10. CTA FINAL + CONTACTO ===================== -->
+    <!-- ===================== 9. CTA FINAL + CONTACTO ===================== -->
     <section class="section cta-final" id="contacto" aria-labelledby="cta-title">
+      <canvas class="code-canvas code-canvas--suave" aria-hidden="true"></canvas>
       <div class="container">
         <div class="cta-final__box" data-reveal>
-          <div class="cta-final__arrows" aria-hidden="true"></div>
           <h2 class="cta-final__title" id="cta-title" data-split="words">Tu competencia ya está online. <span class="hl">¿Y vos?</span></h2>
           <a class="btn btn--primary btn--giant" data-wa="auditoria">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Z"/></svg>
@@ -423,7 +516,8 @@
               <span><span class="sr-only">Instagram: </span><span data-ig-user>@impulso.online.ar</span></span>
             </a>
           </div>
-          <p class="contact__zone">📍 Lanús · Lomas de Zamora · Banfield</p>
+          <div class="redes redes--chicas" data-redes></div>
+          <p class="contact__zone">Trabajo 100% online, con negocios de cualquier parte.</p>
         </div>
       </div>
     </section>
@@ -440,7 +534,9 @@
         <a href="#trabajos">Trabajos</a>
         <a href="#proceso">Cómo trabajo</a>
         <a href="#packs">Packs</a>
-        <a href="#test">Test</a>
+        <a href="#webs">Webs</a>
+        <a href="#marketing">Marketing</a>
+        <a href="#test">Plan a medida</a>
         <a href="#sobre-mi">Sobre mí</a>
         <a href="#faq">FAQ</a>
         <a href="#contacto">Contacto</a>
@@ -462,7 +558,7 @@
   </a>
 
   <!-- ===================== MODAL / LIGHTBOX (lo maneja modal.js) ===================== -->
-  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true" hidden>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Detalle" hidden>
     <div class="modal__backdrop" data-close></div>
     <div class="modal__panel">
       <button class="modal__close" type="button" data-close aria-label="Cerrar">
@@ -472,11 +568,44 @@
     </div>
   </div>
 
-  <!-- ===================== Librerías (CDN) ===================== -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <!-- Código del sitio (módulos ES: se ejecuta después de las librerías) -->
-  <script type="module" src="js/main.js"></script>
+  <!-- ===================== SCRIPTS =====================
+       El orden importa: el navegador los ejecuta de arriba hacia abajo.
+       1) Librerías externas  2) Datos  3) Funciones de cada parte  4) main.js, que arranca todo.
+       Como están al final del <body>, cuando corren ya existe todo el HTML. -->
+
+  <!-- 1) Librerías: GSAP (animaciones), ScrollTrigger (animar con el scroll) y Lenis (scroll suave) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+
+  <!-- 2) Datos que podés editar -->
+  <script src="js/data/config.js"></script>
+  <script src="js/data/projects.js"></script>
+  <script src="js/data/packs.js"></script>
+
+  <!-- 3) Cada parte de la web (solo definen funciones, todavía no hacen nada) -->
+  <script src="js/modules/utils.js"></script>
+  <script src="js/modules/smooth.js"></script>
+  <script src="js/modules/modal.js"></script>
+  <script src="js/modules/mockup.js"></script>
+  <script src="js/modules/rolling.js"></script>
+  <script src="js/modules/whatsapp.js"></script>
+  <script src="js/modules/redes.js"></script>
+  <script src="js/modules/works.js"></script>
+  <script src="js/modules/pricing.js"></script>
+  <script src="js/modules/quiz.js"></script>
+  <script src="js/modules/about.js"></script>
+  <script src="js/modules/faq.js"></script>
+  <script src="js/modules/cursor.js"></script>
+  <script src="js/modules/header.js"></script>
+  <script src="js/modules/split.js"></script>
+  <script src="js/modules/reveal.js"></script>
+  <script src="js/modules/hero.js"></script>
+  <script src="js/modules/codeCanvas.js"></script>
+  <script src="js/modules/process.js"></script>
+  <script src="js/modules/preloader.js"></script>
+
+  <!-- 4) Arranca todo -->
+  <script src="js/main.js"></script>
 </body>
 </html>

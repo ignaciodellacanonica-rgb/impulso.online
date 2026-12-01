@@ -12,7 +12,7 @@
    .btn--giant     → CTA final enorme
    -------------------------------------------------------------------------- */
 .btn {
-  --pad-y: 0.95rem; --pad-x: 1.6rem;
+  --pad-y: 0.85rem; --pad-x: 1.4rem;
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
   padding: var(--pad-y) var(--pad-x);
   border-radius: var(--r-full);
@@ -34,8 +34,8 @@
 .btn--ghost:hover { border-color: var(--blanco); }
 
 .btn--giant {
-  --pad-y: clamp(1.2rem, 1rem + 1vw, 1.8rem); --pad-x: clamp(1.8rem, 1.2rem + 3vw, 3.4rem);
-  font-size: var(--fs-lg);
+  --pad-y: clamp(1rem, 0.9rem + 0.6vw, 1.4rem); --pad-x: clamp(1.6rem, 1.2rem + 2vw, 2.6rem);
+  font-size: var(--fs-md);
 }
 .btn--block { width: 100%; }
 
@@ -79,6 +79,37 @@ a:focus-visible .roll__in, button:focus-visible .roll__in { transform: translate
 .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
 /* --------------------------------------------------------------------------
+   LOGOS DE REDES (los arma js/modules/redes.js en cada [data-redes])
+   Cada logo flota un poquito, con un retraso distinto para que no
+   se muevan todos juntos. Al pasar el mouse toma el color de la red.
+   -------------------------------------------------------------------------- */
+.redes { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1.25rem; }
+.red {
+  --size: 48px;
+  width: var(--size); height: var(--size); border-radius: 14px;
+  display: grid; place-items: center;
+  background: var(--negro-2); border: 1px solid var(--linea-2);
+  color: var(--color-red); /* cada red define su color abajo */
+  box-shadow: 0 8px 24px -12px var(--color-red);
+  animation: arrowFloat 3s ease-in-out infinite;
+  transition: background-color 0.3s, color 0.3s, transform 0.3s var(--ease-out);
+}
+.red svg { width: 45%; height: 45%; }
+.red:nth-child(2) { animation-delay: -0.6s; }
+.red:nth-child(3) { animation-delay: -1.2s; }
+.red:nth-child(4) { animation-delay: -1.8s; }
+.red:nth-child(5) { animation-delay: -2.4s; }
+.red:hover { background: var(--color-red); color: #fff; }
+.red--instagram { --color-red: #E4405F; }
+.red--tiktok    { --color-red: #25F4EE; }
+.red--whatsapp  { --color-red: #25D366; }
+.red--facebook  { --color-red: #1877F2; }
+.red--linkedin  { --color-red: #0A66C2; }
+.red--tiktok:hover { color: #000; }
+.redes--chicas { gap: 0.5rem; margin-top: 0.75rem; }
+.redes--chicas .red { --size: 38px; border-radius: 11px; }
+
+/* --------------------------------------------------------------------------
    MOCKUP: MONITOR + CELULAR
    Estructura (la arma js/modules/mockup.js):
    .mockup
@@ -94,7 +125,7 @@ a:focus-visible .roll__in, button:focus-visible .roll__in { transform: translate
   transition: transform 0.6s var(--ease-out);
 }
 .monitor__frame {
-  background: linear-gradient(180deg, #232a3a, #161b27);
+  background: linear-gradient(180deg, #2a2a2e, #18181b);
   border: 1px solid var(--linea-2);
   border-radius: clamp(8px, 1.4vw, 16px);
   padding: 2%;
@@ -106,12 +137,12 @@ a:focus-visible .roll__in, button:focus-visible .roll__in { transform: translate
 }
 .monitor__stand {
   width: 15%; aspect-ratio: 3 / 1.3; margin: 0 auto;
-  background: linear-gradient(180deg, #11151f, #262d3d);
+  background: linear-gradient(180deg, #111113, #2a2a2e);
   clip-path: polygon(22% 0, 78% 0, 90% 100%, 10% 100%);
 }
 .monitor__base {
   width: 32%; height: clamp(4px, 0.6vw, 8px); margin: 0 auto;
-  border-radius: 8px 8px 3px 3px; background: #2a3142;
+  border-radius: 8px 8px 3px 3px; background: #2a2a2e;
 }
 .phone {
   position: absolute; right: 0; bottom: 0;
@@ -139,7 +170,7 @@ a:focus-visible .roll__in, button:focus-visible .roll__in { transform: translate
   transform: translateY(calc(-1 * var(--dist, 0px)));
   transition-duration: var(--dur, 5s);
 }
-/* Variante en loop (showreel sin video) */
+/* Variante en loop (ventana del proyecto) */
 .is-looping .scrollshot { animation: shotLoop var(--dur, 8s) var(--ease-in-out) infinite alternate; }
 
 /* Pantalla vacía: "Tu negocio puede estar acá" */
@@ -153,10 +184,9 @@ a:focus-visible .roll__in, button:focus-visible .roll__in { transform: translate
   color: rgba(245, 245, 247, 0.16); white-space: pre;
   animation: codeRise 14s linear infinite;
 }
-.screen-empty__code .k { color: rgba(255, 107, 44, 0.55); }
 .screen-empty__text {
   position: relative; z-index: 1; text-align: center; padding: 0 8%;
-  font-family: var(--font-titulo); font-weight: 900; font-size: clamp(1rem, 0.7rem + 1.4vw, 1.6rem);
+  font-family: var(--font-titulo); font-weight: 900; font-size: clamp(0.85rem, 0.6rem + 0.6vw, 1.15rem);
   line-height: 1.1;
 }
 .screen-empty__text small {
@@ -188,7 +218,7 @@ html.has-cursor .cursor { display: block; }
 .float-wa {
   position: fixed; z-index: var(--z-flotante);
   right: clamp(12px, 2vw, 28px); bottom: clamp(12px, 2vw, 28px);
-  --size: clamp(92px, 7vw + 50px, 116px);
+  --size: clamp(84px, 4vw + 50px, 104px);
   width: var(--size); height: var(--size);
   border-radius: 50%;
   display: grid; place-items: center;
@@ -225,7 +255,7 @@ html.has-cursor .cursor { display: block; }
   transition: opacity 0.4s var(--ease-out), visibility 0s linear 0.4s;
 }
 .modal.is-open { visibility: visible; opacity: 1; transition: opacity 0.4s var(--ease-out); }
-.modal__backdrop { position: absolute; inset: 0; background: rgba(5, 7, 12, 0.88); backdrop-filter: blur(8px); }
+.modal__backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.88); backdrop-filter: blur(8px); }
 .modal__panel {
   position: relative; width: 100%; max-width: 1200px; max-height: 100%;
   overflow-y: auto; overscroll-behavior: contain;

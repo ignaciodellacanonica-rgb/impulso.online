@@ -1,61 +1,53 @@
 /* ==========================================================================
    js/modules/smooth.js
-   Scroll suave con Lenis + integración con GSAP ScrollTrigger.
-   También maneja los links internos (href="#seccion") para que usen el
-   scroll suave. Si Lenis no cargó o hay movimiento reducido, usa el scroll
-   nativo del navegador.
+   SCROLL SUAVE con la librería Lenis.
+
+   También hace que los links internos (href="#seccion") bajen suave hasta
+   la sección. Si Lenis no cargó, o la persona pidió menos movimiento, se
+   usa el scroll normal del navegador.
    ========================================================================== */
-import { reducedMotion, hasScrollTrigger } from "./utils.js";
 
-let lenis = null;
+let lenis = null; // acá guardamos Lenis para poder frenarlo y moverlo después
 
-export const getLenis = () => lenis;
+function iniciarScrollSuave() {
+  if (typeof Lenis !== "undefined" && hayAnimaciones()) {
+    lenis = new Lenis({ duration: 1.15 });
 
-/** Inicializa Lenis y los links de ancla */
-export function initSmooth() {
-  if (!reducedMotion() && typeof window.Lenis !== "undefined") {
-    lenis = new window.Lenis({ duration: 1.15, smoothWheel: true });
-
-    if (hasScrollTrigger()) {
-      // Lenis avisa a ScrollTrigger en cada scroll y usa el ticker de GSAP
-      lenis.on("scroll", window.ScrollTrigger.update);
-      window.gsap.ticker.add((time) => lenis.raf(time * 1000));
-      window.gsap.ticker.lagSmoothing(0);
-    } else {
-      const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
-      requestAnimationFrame(raf);
-    }
+    // Conectamos Lenis con GSAP para que las animaciones de scroll vayan sincronizadas.
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(function (tiempo) {
+      lenis.raf(tiempo * 1000);
+    });
+    gsap.ticker.lagSmoothing(0);
   }
 
-  // Links internos → scroll suave hasta la sección
-  document.addEventListener("click", (e) => {
-    const a = e.target.closest('a[href^="#"]');
-    if (!a) return;
-    const id = a.getAttribute("href");
-    if (id.length < 2) return;
-    const target = document.querySelector(id);
-    if (!target) return;
-    e.preventDefault();
-    scrollToEl(target);
-    history.replaceState(null, "", id);
+  // Links internos: <a href="#packs">, <a href="#faq">, etc.
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    link.addEventListener("click", function (evento) {
+      const destino = document.querySelector(link.getAttribute("href"));
+      if (!destino) return;
+      evento.preventDefault();
+      irA(destino);
+    });
   });
 }
 
-/** Scrollea hasta un elemento (con Lenis si está activo) */
-export function scrollToEl(target) {
-  if (lenis) lenis.scrollTo(target, { duration: 1.4, force: true });
-  else target.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth" });
-  // Mueve el foco a la sección para lectores de pantalla / teclado
-  if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
-  target.focus({ preventScroll: true });
+// Baja (o sube) hasta un elemento.
+function irA(destino) {
+  if (lenis) {
+    lenis.scrollTo(destino, { duration: 1.4, force: true });
+  } else {
+    destino.scrollIntoView({ behavior: "smooth" });
+  }
 }
 
-/* Frenar / reanudar (menú y modal abiertos) */
-export function stopScroll() {
-  lenis?.stop();
+// Frenar / reanudar el scroll (cuando se abre el menú o una ventana).
+function frenarScroll() {
+  if (lenis) lenis.stop();
   document.documentElement.style.overflow = "hidden";
 }
-export function startScroll() {
-  lenis?.start();
+
+function reanudarScroll() {
+  if (lenis) lenis.start();
   document.documentElement.style.overflow = "";
 }

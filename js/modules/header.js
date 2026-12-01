@@ -1,57 +1,57 @@
 /* ==========================================================================
    js/modules/header.js
-   Header fijo + menú fullscreen.
-   - El header toma fondo al bajar y se esconde al scrollear hacia abajo.
-   - El botón circular abre/cierra el menú (también Escape).
-   - Al tocar un link del menú, se cierra y scrollea a la sección.
+   HEADER FIJO + MENÚ LATERAL CHICO
+
+   - Cuando bajás, el header toma un fondo oscuro translúcido.
+   - El botón redondo abre y cierra el menú.
+   - El menú se cierra con Escape, tocando un link o tocando afuera.
    ========================================================================== */
-import { $, $$ } from "./utils.js";
-import { stopScroll, startScroll } from "./smooth.js";
 
-export function initHeader() {
-  const header = $(".header");
-  const btn = $(".menu-btn");
-  const menu = $("#menu");
-  if (!header || !btn || !menu) return;
+function iniciarHeader() {
+  const header = document.querySelector(".header");
+  const boton = document.querySelector(".menu-btn");
+  const menu = document.getElementById("menu");
 
-  /* ---- Estado del header según el scroll ---- */
-  let lastY = window.scrollY;
-  const onScroll = () => {
-    const y = window.scrollY;
-    header.classList.toggle("is-scrolled", y > 40);
-    // Se esconde solo si bajás y ya pasaste el hero
-    header.classList.toggle("is-hidden", y > lastY && y > window.innerHeight * 0.6 && !isOpen());
-    lastY = y;
-  };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  /* ---- Menú ---- */
-  const isOpen = () => menu.classList.contains("is-open");
-
-  const open = () => {
-    menu.classList.add("is-open");
-    menu.removeAttribute("inert");
-    menu.setAttribute("aria-hidden", "false");
-    btn.setAttribute("aria-expanded", "true");
-    btn.setAttribute("aria-label", "Cerrar menú");
-    stopScroll();
-    setTimeout(() => $("a", menu)?.focus({ preventScroll: true }), 350);
-  };
-  const close = (returnFocus = true) => {
-    menu.classList.remove("is-open");
-    menu.setAttribute("inert", "");
-    menu.setAttribute("aria-hidden", "true");
-    btn.setAttribute("aria-expanded", "false");
-    btn.setAttribute("aria-label", "Abrir menú");
-    startScroll();
-    if (returnFocus) btn.focus({ preventScroll: true });
-  };
-
-  btn.addEventListener("click", () => (isOpen() ? close() : open()));
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && isOpen()) close();
+  // Fondo del header al bajar más de 40 px.
+  window.addEventListener("scroll", function () {
+    header.classList.toggle("is-scrolled", window.scrollY > 40);
   });
-  // Cerrar al elegir una sección (el scroll lo hace smooth.js)
-  $$("a", menu).forEach((a) => a.addEventListener("click", () => close(false)));
+
+  function abrirMenu() {
+    menu.classList.add("is-open");
+    menu.inert = false; // "inert" = no se puede tocar ni enfocar con el teclado
+    boton.setAttribute("aria-expanded", "true");
+    boton.setAttribute("aria-label", "Cerrar menú");
+  }
+
+  function cerrarMenu() {
+    menu.classList.remove("is-open");
+    menu.inert = true;
+    boton.setAttribute("aria-expanded", "false");
+    boton.setAttribute("aria-label", "Abrir menú");
+  }
+
+  function menuAbierto() {
+    return menu.classList.contains("is-open");
+  }
+
+  boton.addEventListener("click", function () {
+    if (menuAbierto()) cerrarMenu();
+    else abrirMenu();
+  });
+
+  document.addEventListener("keydown", function (evento) {
+    if (evento.key === "Escape" && menuAbierto()) cerrarMenu();
+  });
+
+  // Click afuera del menú (y afuera del botón) → se cierra.
+  document.addEventListener("click", function (evento) {
+    const clickAdentro = menu.contains(evento.target) || boton.contains(evento.target);
+    if (menuAbierto() && !clickAdentro) cerrarMenu();
+  });
+
+  // Cada link del menú lo cierra (el scroll hasta la sección lo hace smooth.js).
+  menu.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", cerrarMenu);
+  });
 }

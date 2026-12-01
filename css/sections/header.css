@@ -1,31 +1,29 @@
 /* ==========================================================================
    sections/header.css
-   Header fijo minimalista (logo + botón circular) y menú fullscreen.
+   Header fijo: logo bien a la izquierda y botón del menú bien a la derecha.
+   El menú es un panel chico que sale desde la derecha (no tapa toda la web).
    ========================================================================== */
 .header {
   position: fixed; inset: 0 0 auto 0; z-index: var(--z-header);
-  padding-block: 14px;
-  transition: background-color 0.4s, transform 0.5s var(--ease-out);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 12px clamp(16px, 2.5vw, 36px); /* poco margen: quedan en las esquinas */
+  transition: background-color 0.4s;
 }
 /* Al bajar, el header gana un fondo translúcido */
-.header.is-scrolled { background: rgba(11, 15, 26, 0.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-/* Al scrollear hacia abajo se esconde; al subir vuelve */
-.header.is-hidden { transform: translateY(-100%); }
-.header__bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.header__logo img { height: clamp(26px, 2.2vw + 14px, 36px); width: auto; }
+.header.is-scrolled { background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.header__logo img { height: clamp(24px, 1.6vw + 14px, 32px); width: auto; }
 
 /* Botón circular de menú (dos líneas que se convierten en X).
-   Vive fuera del header para quedar arriba del menú abierto. */
+   Tiene un z-index más alto que el menú para quedar siempre arriba. */
 .menu-btn {
-  position: fixed; z-index: calc(var(--z-menu) + 1);
-  top: 14px; right: max(var(--gutter), calc((100% - var(--max)) / 2));
-  width: 54px; height: 54px; border-radius: 50%;
+  position: relative; z-index: calc(var(--z-menu) + 1);
+  width: 46px; height: 46px; border-radius: 50%;
   background: var(--negro-2); border: 1px solid var(--linea-2);
   display: grid; place-items: center;
-  transition: border-color 0.3s, background-color 0.3s, transform 0.5s var(--ease-out);
+  transition: border-color 0.3s, background-color 0.3s;
 }
 .menu-btn:hover { border-color: var(--naranja); }
-.menu-btn__lines { position: relative; width: 20px; height: 10px; }
+.menu-btn__lines { position: relative; width: 18px; height: 10px; }
 .menu-btn__lines span {
   position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: var(--blanco);
   transition: transform 0.45s var(--ease-out), top 0.45s var(--ease-out), background-color 0.3s;
@@ -37,46 +35,32 @@
 .menu-btn[aria-expanded="true"] span:nth-child(1) { top: 4px; transform: rotate(45deg); }
 .menu-btn[aria-expanded="true"] span:nth-child(2) { top: 4px; transform: rotate(-45deg); }
 
-/* Menú fullscreen: se revela con clip-path circular desde el botón */
+/* Menú: panel chico arriba a la derecha, debajo del botón.
+   Cerrado: corrido a la derecha e invisible. Abierto: entra deslizando. */
 .menu {
-  position: fixed; inset: 0; z-index: var(--z-menu);
-  background: var(--negro-2);
-  clip-path: circle(0px at calc(100% - 50px) 41px);
-  visibility: hidden;
-  transition: clip-path 0.8s var(--ease-in-out), visibility 0s linear 0.8s;
-  overflow-y: auto;
+  position: fixed; z-index: var(--z-menu);
+  top: 66px; right: clamp(16px, 2.5vw, 36px);
+  width: min(280px, calc(100vw - 32px));
+  max-height: calc(100svh - 84px); overflow-y: auto;
+  padding: 0.75rem;
+  background: var(--negro-2); border: 1px solid var(--linea-2); border-radius: var(--r-lg);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.9);
+  opacity: 0; visibility: hidden; transform: translateX(24px);
+  transition: opacity 0.3s, transform 0.4s var(--ease-out), visibility 0s linear 0.4s;
 }
-.menu.is-open {
-  clip-path: circle(150% at calc(100% - 50px) 41px);
-  visibility: visible; transition: clip-path 0.8s var(--ease-in-out);
-}
-.menu__inner {
-  min-height: 100%; display: grid; align-content: center; gap: 2.5rem;
-  padding-block: 100px 40px;
-}
+.menu.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity 0.3s, transform 0.4s var(--ease-out); }
+
 .menu__links { counter-reset: m; }
-.menu__links li { overflow: hidden; }
 .menu__links a {
-  display: inline-flex; align-items: baseline; gap: 0.9rem;
-  font-family: var(--font-titulo); font-weight: 900;
-  font-size: clamp(1.9rem, 1.2rem + 3.4vw, 4.2rem); line-height: 1.14; letter-spacing: -0.03em;
-  transform: translateY(110%);
-  transition: transform 0.7s var(--ease-out), color 0.3s;
+  display: flex; align-items: baseline; gap: 0.6rem;
+  padding: 0.45rem 0.6rem; border-radius: var(--r-sm);
+  font-family: var(--font-titulo); font-weight: 800; font-size: var(--fs-sm);
+  transition: background-color 0.2s, color 0.2s;
 }
+/* Numerito de cada link (01, 02...) en estilo código */
 .menu__links a::before {
-  counter-increment: m; content: "0" counter(m);
-  font-family: var(--font-code); font-size: var(--fs-xs); font-weight: 400; color: var(--naranja);
+  counter-increment: m; content: counter(m, decimal-leading-zero);
+  font-family: var(--font-code); font-size: 0.65rem; font-weight: 400; color: var(--naranja);
 }
-.menu__links a:hover { color: var(--naranja); }
-.menu.is-open .menu__links a { transform: none; }
-/* Retraso escalonado (stagger) de cada link */
-.menu.is-open .menu__links li:nth-child(1) a { transition-delay: 0.25s; }
-.menu.is-open .menu__links li:nth-child(2) a { transition-delay: 0.29s; }
-.menu.is-open .menu__links li:nth-child(3) a { transition-delay: 0.33s; }
-.menu.is-open .menu__links li:nth-child(4) a { transition-delay: 0.37s; }
-.menu.is-open .menu__links li:nth-child(5) a { transition-delay: 0.41s; }
-.menu.is-open .menu__links li:nth-child(6) a { transition-delay: 0.45s; }
-.menu.is-open .menu__links li:nth-child(7) a { transition-delay: 0.49s; }
-.menu.is-open .menu__links li:nth-child(8) a { transition-delay: 0.53s; }
-.menu__foot { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; color: var(--gris); }
-.menu__foot a:hover { color: var(--blanco); }
+.menu__links a:hover { background: var(--linea); color: var(--naranja); }
+.menu__cta { margin-top: 0.6rem; }

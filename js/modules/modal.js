@@ -1,80 +1,54 @@
 /* ==========================================================================
    js/modules/modal.js
-   Modal fullscreen reutilizable (proyectos) y lightbox (certificados).
-   - Se cierra con la X, con Escape o tocando afuera.
-   - Atrapa el foco adentro mientras está abierto (accesibilidad) y lo
-     devuelve al elemento que lo abrió.
-   - Frena el scroll suave (Lenis) mientras está abierto.
+   VENTANA EMERGENTE (modal) para los proyectos y LIGHTBOX para los
+   certificados. Es una sola ventana que cambia su contenido.
+
+   Se cierra con la X, con la tecla Escape o tocando afuera.
    ========================================================================== */
-import { $ } from "./utils.js";
-import { stopScroll, startScroll } from "./smooth.js";
 
-let modal, panel, content, lastFocus;
-
-/** Engancha los eventos del modal (se llama una vez desde main.js) */
-export function initModal() {
-  modal = $("#modal");
-  if (!modal) return;
-  panel = $(".modal__panel", modal);
-  content = $(".modal__content", modal);
-
-  // Cerrar con X o tocando el fondo
-  modal.addEventListener("click", (e) => {
-    if (e.target.closest("[data-close]")) closeModal();
-  });
-
-  // Escape para cerrar + trampa de foco con Tab
-  document.addEventListener("keydown", (e) => {
-    if (!modal.classList.contains("is-open")) return;
-    if (e.key === "Escape") closeModal();
-    if (e.key === "Tab") trapFocus(e);
-  });
-}
+const modal = document.getElementById("modal");
+const modalContenido = modal.querySelector(".modal__content");
+let elementoQueLoAbrio = null; // para devolverle el foco al cerrar (accesibilidad)
 
 /**
- * Abre el modal con el HTML indicado.
- * @param {object} o
- * @param {string} o.html       contenido
- * @param {string} [o.label]    título accesible del diálogo
- * @param {"project"|"lightbox"} [o.variant]
- * @param {Function} [o.onOpen] callback con el contenedor ya insertado
+ * Abre la ventana con el HTML que le pasemos.
+ * @param {string} html            contenido a mostrar
+ * @param {boolean} esLightbox     true = versión simple para mostrar una imagen grande
  */
-export function openModal({ html, label = "", variant = "project", onOpen } = {}) {
-  if (!modal) return;
-  lastFocus = document.activeElement;
-  content.innerHTML = html;
-  modal.classList.toggle("modal--lightbox", variant === "lightbox");
-  modal.setAttribute("aria-label", label);
-  modal.removeAttribute("hidden");
-  modal.setAttribute("aria-hidden", "false");
-  // Un frame de espera para que la transición CSS se dispare
-  requestAnimationFrame(() => modal.classList.add("is-open"));
-  panel.scrollTop = 0;
-  stopScroll();
-  onOpen?.(content);
-  setTimeout(() => $(".modal__close", modal)?.focus(), 50);
+function abrirModal(html, esLightbox) {
+  elementoQueLoAbrio = document.activeElement;
+  modalContenido.innerHTML = html;
+  modal.classList.toggle("modal--lightbox", esLightbox === true);
+
+  modal.hidden = false;
+  // Esperamos un instante para que la animación de entrada del CSS se vea.
+  setTimeout(function () {
+    modal.classList.add("is-open");
+    modal.querySelector(".modal__close").focus();
+  }, 20);
+
+  frenarScroll();
 }
 
-/** Cierra el modal y devuelve el foco */
-export function closeModal() {
-  if (!modal?.classList.contains("is-open")) return;
+function cerrarModal() {
   modal.classList.remove("is-open");
-  modal.setAttribute("aria-hidden", "true");
-  startScroll();
-  setTimeout(() => {
-    content.innerHTML = "";
-    modal.setAttribute("hidden", "");
+  reanudarScroll();
+  // Esperamos que termine la animación de salida (0,4 s) antes de ocultarlo.
+  setTimeout(function () {
+    modal.hidden = true;
+    modalContenido.innerHTML = "";
   }, 400);
-  lastFocus?.focus?.();
+  if (elementoQueLoAbrio) elementoQueLoAbrio.focus();
 }
 
-/* Mantiene el foco dentro del modal */
-function trapFocus(e) {
-  const focusables = [...modal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')]
-    .filter((el) => el.offsetParent !== null && el.getAttribute("aria-disabled") !== "true");
-  if (!focusables.length) return;
-  const first = focusables[0];
-  const last = focusables[focusables.length - 1];
-  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+function iniciarModal() {
+  // Click en la X o en el fondo oscuro (los dos tienen el atributo data-close).
+  modal.addEventListener("click", function (evento) {
+    if (evento.target.closest("[data-close]")) cerrarModal();
+  });
+
+  // Tecla Escape.
+  document.addEventListener("keydown", function (evento) {
+    if (evento.key === "Escape" && modal.classList.contains("is-open")) cerrarModal();
+  });
 }

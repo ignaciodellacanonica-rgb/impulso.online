@@ -1,42 +1,49 @@
 /* ==========================================================================
    js/modules/cursor.js
-   Cursor personalizado (solo desktop con mouse y sin movimiento reducido):
-   un punto naranja + un círculo que lo sigue con retraso y crece sobre
-   links, botones y elementos con [data-cursor].
+   CURSOR PERSONALIZADO (solo en compu)
+
+   Un punto naranja que sigue al mouse y un círculo que lo sigue con un
+   poco de retraso. El círculo crece cuando pasás por un link o botón.
    ========================================================================== */
-import { $, hasFinePointer, reducedMotion } from "./utils.js";
 
-export function initCursor() {
-  const cursor = $(".cursor");
-  if (!cursor || !hasFinePointer() || reducedMotion()) return;
+function iniciarCursor() {
+  // En celulares o con "reducir movimiento" no lo activamos.
+  if (!hayMouse() || !hayAnimaciones()) return;
 
-  document.documentElement.classList.add("has-cursor");
-  const dot = $(".cursor__dot", cursor);
-  const ring = $(".cursor__ring", cursor);
+  const cursor = document.querySelector(".cursor");
+  const punto = cursor.querySelector(".cursor__dot");
+  const circulo = cursor.querySelector(".cursor__ring");
+  document.documentElement.classList.add("has-cursor"); // oculta la flecha normal (ver base.css)
 
-  let mx = innerWidth / 2, my = innerHeight / 2; // posición del mouse
-  let rx = mx, ry = my;                            // posición del círculo (con inercia)
+  // Posición del mouse y posición actual del círculo.
+  let mouseX = 0, mouseY = 0;
+  let circuloX = 0, circuloY = 0;
 
-  window.addEventListener("mousemove", (e) => {
-    mx = e.clientX; my = e.clientY;
-    dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+  window.addEventListener("mousemove", function (evento) {
+    mouseX = evento.clientX;
+    mouseY = evento.clientY;
+    punto.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
     cursor.classList.remove("is-hidden");
-  }, { passive: true });
-
-  // Animación del círculo: interpolación suave en cada frame
-  const loop = () => {
-    rx += (mx - rx) * 0.18;
-    ry += (my - ry) * 0.18;
-    ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-    requestAnimationFrame(loop);
-  };
-  loop();
-
-  // Crece sobre elementos interactivos
-  const HOVER = "a, button, [data-cursor], label, summary";
-  document.addEventListener("mouseover", (e) => {
-    cursor.classList.toggle("is-hover", !!e.target.closest(HOVER));
   });
-  // Se oculta cuando el mouse sale de la ventana
-  document.addEventListener("mouseleave", () => cursor.classList.add("is-hidden"));
+
+  // En cada cuadro, el círculo recorre el 18% de lo que le falta para llegar
+  // al mouse. Eso crea el efecto de "seguirlo con retraso".
+  function moverCirculo() {
+    circuloX += (mouseX - circuloX) * 0.18;
+    circuloY += (mouseY - circuloY) * 0.18;
+    circulo.style.transform = `translate(${circuloX}px, ${circuloY}px)`;
+    requestAnimationFrame(moverCirculo); // se vuelve a llamar en el próximo cuadro
+  }
+  moverCirculo();
+
+  // Crece arriba de links y botones.
+  document.addEventListener("mouseover", function (evento) {
+    const estaSobreAlgoClickeable = evento.target.closest("a, button") !== null;
+    cursor.classList.toggle("is-hover", estaSobreAlgoClickeable);
+  });
+
+  // Se esconde si el mouse sale de la ventana.
+  document.addEventListener("mouseleave", function () {
+    cursor.classList.add("is-hidden");
+  });
 }

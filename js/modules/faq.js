@@ -1,29 +1,33 @@
 /* ==========================================================================
    js/modules/faq.js
-   Acordeón de preguntas frecuentes.
-   - Abre/cierra con click o teclado (son <button>).
-   - Mantiene aria-expanded actualizado.
-   - Al abrir una, cierra las demás.
-   La animación de altura está en CSS (grid-template-rows 0fr → 1fr).
-   ========================================================================== */
-import { $$ } from "./utils.js";
+   PREGUNTAS FRECUENTES (acordeón)
 
-export function initFaq() {
-  const items = $$(".faq__item");
-  items.forEach((item) => {
-    const btn = item.querySelector(".faq__q");
-    btn.addEventListener("click", () => {
-      const willOpen = !item.classList.contains("is-open");
-      items.forEach((other) => setOpen(other, false));
-      setOpen(item, willOpen);
+   Al tocar una pregunta se abre su respuesta y se cierran las demás.
+   La animación de abrir/cerrar la hace el CSS (ver css/sections/faq.css).
+   ========================================================================== */
+
+function iniciarFaq() {
+  const items = document.querySelectorAll(".faq__item");
+
+  items.forEach(function (item) {
+    const pregunta = item.querySelector(".faq__q");
+
+    pregunta.addEventListener("click", function () {
+      const estabaAbierta = item.classList.contains("is-open");
+      items.forEach(cerrarItem);        // primero cerramos todas
+      if (!estabaAbierta) abrirItem(item); // y abrimos la tocada (si estaba cerrada)
     });
   });
 }
 
-function setOpen(item, open) {
-  item.classList.toggle("is-open", open);
-  item.querySelector(".faq__q").setAttribute("aria-expanded", String(open));
-  const panel = item.querySelector(".faq__a");
-  if (open) panel.removeAttribute("inert");
-  else panel.setAttribute("inert", "");
+function abrirItem(item) {
+  item.classList.add("is-open");
+  item.querySelector(".faq__q").setAttribute("aria-expanded", "true"); // para lectores de pantalla
+  item.querySelector(".faq__a").inert = false;
+}
+
+function cerrarItem(item) {
+  item.classList.remove("is-open");
+  item.querySelector(".faq__q").setAttribute("aria-expanded", "false");
+  item.querySelector(".faq__a").inert = true; // la respuesta cerrada no se puede enfocar con Tab
 }

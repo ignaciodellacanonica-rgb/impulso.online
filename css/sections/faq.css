@@ -6,13 +6,13 @@
 .faq__item { border-bottom: 1px solid var(--linea); }
 .faq__q {
   width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem;
-  padding: 1.5rem 0; text-align: left;
+  padding: 1rem 0; text-align: left;
   font-family: var(--font-titulo); font-weight: 800; font-size: var(--fs-md);
   transition: color 0.3s;
 }
 .faq__q:hover { color: var(--naranja); }
 .faq__icon {
-  position: relative; flex: none; width: 38px; height: 38px; border-radius: 50%;
+  position: relative; flex: none; width: 32px; height: 32px; border-radius: 50%;
   border: 1px solid var(--linea-2); color: var(--blanco);
   transition: background-color 0.3s, border-color 0.3s, transform 0.4s var(--ease-out);
 }
@@ -26,5 +26,16 @@
 .faq__a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s var(--ease-out); }
 .faq__item.is-open .faq__a { grid-template-rows: 1fr; }
 .faq__a > div { overflow: hidden; }
-.faq__a p { color: var(--gris); padding-bottom: 1.5rem; max-width: 62ch; }
+.faq__a p { color: var(--gris); padding-bottom: 1rem; max-width: 62ch; }
 .faq__a p strong { color: var(--blanco); }
+.faq__a a { color: var(--naranja); text-decoration: underline; }
+
+/* Compu: preguntas en dos columnas para que la sección no se haga larga */
+@media (min-width: 900px) {
+  .faq__list {
+    max-width: 1100px; border-top: 0;
+    display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.5rem; align-items: start;
+  }
+  /* La línea de arriba va en las dos primeras preguntas (una por columna) */
+  .faq__item:nth-child(-n + 2) { border-top: 1px solid var(--linea); }
+}

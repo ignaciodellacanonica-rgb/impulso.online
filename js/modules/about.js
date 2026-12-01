@@ -1,20 +1,13 @@
 /* ==========================================================================
    js/modules/about.js
-   "Sobre mí": al hacer click en un certificado se abre en un lightbox
-   (usa el mismo modal en modo "lightbox").
+   "SOBRE MÍ": al tocar un certificado, se abre grande (lightbox).
    ========================================================================== */
-import { $$, esc } from "./utils.js";
-import { openModal } from "./modal.js";
 
-export function initAbout() {
-  $$(".cert").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const img = btn.querySelector("img");
-      openModal({
-        variant: "lightbox",
-        label: img.alt,
-        html: `<img src="${esc(img.currentSrc || img.src)}" alt="${esc(img.alt)}">`,
-      });
+function iniciarSobreMi() {
+  document.querySelectorAll(".cert").forEach(function (boton) {
+    boton.addEventListener("click", function () {
+      const imagen = boton.querySelector("img");
+      abrirModal(`<img src="${imagen.src}" alt="${imagen.alt}">`, true);
     });
   });
 }
